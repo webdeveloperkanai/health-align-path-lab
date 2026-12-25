@@ -8,7 +8,7 @@ import {
     Fingerprint, FlaskConical, User, Building2
 } from 'lucide-react';
 import Link from 'next/link';
-import { apiService } from '@/lib/ApiService';
+import { registerAccount, sendOtp, verifyOtp } from '@/lib/haClient';
 
 export default function LabLogin() {
     const router = useRouter();
@@ -18,12 +18,11 @@ export default function LabLogin() {
         name: '',
         organization: ''
     });
-    const [otp, setOtp] = useState(['', '', '', '']);
+    const [otp, setOtp] = useState(['', '', '', '', '', '']);
     const [isLoading, setIsLoading] = useState(false);
     const [timer, setTimer] = useState(30);
-    const [sentOtp, setSentOtp] = useState<string | null>(null);
+    const [signupToken, setSignupToken] = useState('');
     const [error, setError] = useState<string | null>(null);
-    const [existingUserId, setExistingUserId] = useState<string | null>(null);
 
 
     useEffect(() => {
@@ -46,23 +45,6 @@ export default function LabLogin() {
         }
     }, [step]);
 
-    const sendOtp = async (targetPhone: string) => {
-        const generatedOtp = Math.floor(1000 + Math.random() * 9000).toString();
-        const apiKey = 'rQnSOZ9zXWz65BQQyUtoKEs0lmQoc3';
-        const sender = '919531654447';
-        const message = encodeURIComponent(`Hello! Your Health Align Lab verification code is *${generatedOtp}*. Do not share this code.\nHealth Align - Diagnostic Partners.`);
-        const url = `https://whatsapp.devsecit.com/send-message?full=1&api_key=${apiKey}&sender=${sender}&number=91${targetPhone}&message=${message}&footer=Health%20Align`;
-
-        try {
-            await fetch(url, { mode: 'no-cors' });
-            setSentOtp(generatedOtp);
-            return true;
-        } catch (err) {
-            console.error('Failed to send OTP via client:', err);
-            return false;
-        }
-    };
-
     const handlePhoneSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (phone.length < 10) return;
@@ -70,16 +52,13 @@ export default function LabLogin() {
         setError(null);
 
         try {
-            // Check if staff exists
-            // We just need to know if we should likely go to 'register' or just login, 
-            // but for OTP flow, we always send OTP first.
-            // In a real app, maybe we check if phone is registered to warn user, but here we just proceed.
-            const success = await sendOtp(phone);
-            if (success) {
+            const res = await sendOtp(phone, 'lab');
+            if (!res.err) {
+                setOtp(['', '', '', '', '', '']);
                 setStep('otp');
                 setTimer(30);
             } else {
-                setError('Failed to send verification code. Please try again.');
+                setError(res.msg || 'Failed to send verification code. Please try again.');
             }
         } catch (err) {
             console.error(err);
@@ -94,15 +73,15 @@ export default function LabLogin() {
         newOtp[index] = value.slice(-1);
         setOtp(newOtp);
 
-        if (value && index < 3) {
+        if (value && index < 5) {
             document.getElementById(`otp-${index + 1}`)?.focus();
         }
     };
 
     const handleVerifyOtp = async () => {
         const enteredOtp = otp.join('');
-        if (enteredOtp !== sentOtp) {
-            setError('Invalid verification code. Please check and try again.');
+        if (enteredOtp.length !== 6) {
+            setError('Enter the 6-digit code.');
             return;
         }
 
@@ -110,28 +89,13 @@ export default function LabLogin() {
         setError(null);
 
         try {
-            // Check against lab_staff table
-            const staffRes = await apiService.read('lab_staff', `phone = '${phone}'`);
-
-            if (staffRes.data && staffRes.data.length > 0) {
-                const staff = staffRes.data[0];
-
-                // Fetch associated Lab details
-                const labRes = await apiService.read('labs', `id = ${staff.lab_id}`);
-                const lab = labRes.data && labRes.data.length > 0 ? labRes.data[0] : null;
-
-                if (!lab) {
-                    // Should not happen if DB is consistent, but handle it
-                    setError("Account error: No linked Lab found.");
-                    setIsLoading(false);
-                    return;
-                }
-
-                localStorage.setItem('lab_user', JSON.stringify({ ...staff, lab }));
+            const res = await verifyOtp(phone, 'lab', enteredOtp);
+            if (res.err || !res.data) throw new Error(res.msg);
+            if (res.data.token) {
+                localStorage.setItem('lab_user', JSON.stringify(res.data.user));
                 window.location.href = '/dashboard';
             } else {
-                // New User -> Registration
-                setExistingUserId(null);
+                setSignupToken(res.data.signup_token);
                 setIsLoading(false);
                 setStep('register');
             }
@@ -153,35 +117,10 @@ export default function LabLogin() {
         setError(null);
 
         try {
-            // 1. Create Lab (Organization)
-            const labData = {
-                name: registrationData.organization,
-                phone: phone, // Lab Official Phone (same as owner for now)
-                status: 'active',
-                created_at: new Date().toISOString().slice(0, 19).replace('T', ' ')
-            };
-
-            const labCreateRes = await apiService.create('labs', labData);
-            if (labCreateRes.err || !labCreateRes.id) throw new Error(labCreateRes.msg || 'Lab registration failed.');
-            const newLabId = labCreateRes.id;
-
-            // 2. Create Staff (Owner)
-            const staffData = {
-                lab_id: newLabId,
-                name: registrationData.name,
-                phone: phone,
-                role: 'owner', // Default role
-                status: 'active',
-                created_at: new Date().toISOString().slice(0, 19).replace('T', ' ')
-            };
-
-            const staffCreateRes = await apiService.create('lab_staff', staffData);
-            if (staffCreateRes.err || !staffCreateRes.id) throw new Error(staffCreateRes.msg || 'User registration failed.');
-
-            // 3. Login
-            localStorage.setItem('lab_user', JSON.stringify({ ...staffData, id: staffCreateRes.id, lab: { ...labData, id: newLabId } }));
+            const res = await registerAccount(signupToken, registrationData);
+            if (res.err || !res.data) throw new Error(res.msg);
+            localStorage.setItem('lab_user', JSON.stringify(res.data.user));
             window.location.href = '/dashboard';
-
         } catch (err: any) {
             console.error('Registration error:', err);
             setError(err.message || 'Registration failed. Please try again.');
@@ -375,7 +314,7 @@ export default function LabLogin() {
 
                                 <div className="flex items-center justify-between px-2">
                                     <div
-                                        onClick={() => timer === 0 && sendOtp(phone).then(() => setTimer(30))}
+                                        onClick={() => timer === 0 && sendOtp(phone, 'lab').then((r) => (r.err ? setError(r.msg || 'Please try again.') : setTimer(30)))}
                                         className={`px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-widest cursor-pointer ${timer > 0 ? 'text-gray-400 border-gray-200' : 'text-orange-600 border-orange-500 bg-orange-50'}`}
                                     >
                                         {timer > 0 ? `Resend: ${timer}s` : 'Resend Now'}

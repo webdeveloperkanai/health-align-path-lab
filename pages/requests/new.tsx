@@ -177,7 +177,7 @@ const NewLabRequest: NextPageWithLayout = () => {
 
     const fetchDoctors = async (city: string) => {
         try {
-            const res = await apiService.read('users', `role = 'doctor'`);
+            const res = await apiService.read('doctors', '');
             if (!res.err) {
                 const cityLower = city.toLowerCase().trim();
                 let filtered = (res.data || []);
@@ -289,30 +289,17 @@ const NewLabRequest: NextPageWithLayout = () => {
     const lookupUser = async (phone: string) => {
         setSearchingUser(true);
         try {
-            const res = await apiService.read('users', `phone = '${phone}' OR mobile = '${phone}'`);
-            if (!res.err && res.data && res.data.length > 0) {
-                const u = res.data[0];
+            // Only this laboratory's own earlier patients are searched
+            const res = await apiService.read('lab_requests', `patient_phone = '${phone}' ORDER BY id DESC LIMIT 1`);
+            const r = res.data?.[0];
+            if (r) {
                 setPatientData(prev => ({
                     ...prev,
-                    name: u.name || prev.name,
-                    doctor_name: prev.doctor_name, // Keep current input or fetch history if needed
-                    age: u.age || prev.age,
-                    gender: u.gender || prev.gender || 'Male',
-                    address: u.location || u.address || prev.address
+                    name: r.patient_name || prev.name,
+                    age: r.patient_age || prev.age || '',
+                    gender: r.patient_gender || prev.gender || 'Male'
                 }));
-                toast.info("Patient details auto-filled from registry");
-            } else {
-                const reqRes = await apiService.read('lab_requests', `patient_phone = '${phone}'`);
-                if (!reqRes.err && reqRes.data && reqRes.data.length > 0) {
-                    const r = reqRes.data[0];
-                    setPatientData(prev => ({
-                        ...prev,
-                        name: r.patient_name || prev.name,
-                        age: r.patient_age || prev.age || '',
-                        gender: r.patient_gender || prev.gender || 'Male'
-                    }));
-                    toast.info("Patient details auto-filled from history");
-                }
+                toast.info("Patient details auto-filled from history");
             }
         } catch (e) {
             console.error("Lookup failed:", e);
@@ -458,7 +445,8 @@ const NewLabRequest: NextPageWithLayout = () => {
                 return apiService.create('lab_requests', payload);
             });
 
-            await Promise.all(promises);
+            const failed = (await Promise.all(promises)).find((r) => r.err);
+            if (failed) throw new Error(failed.msg);
 
             // 2. Create Transaction Record
             const transactionPayload = {

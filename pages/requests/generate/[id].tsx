@@ -7,12 +7,12 @@ import {
     CheckCircle, Loader2, Sparkles, User, FlaskConical,
     Activity, Clipboard, ChevronLeft, ChevronRight
 } from 'lucide-react';
-import { apiService } from '../../../../lib/ApiService';
+import { apiService } from '@/lib/ApiService';
 import { toast } from 'react-toastify';
 import type { ReactElement } from 'react';
 import type { NextPageWithLayout } from '@/pages/_app';
 import LabLayout from '@/components/lab/LabLayout';
-import { REPORT_FORMATS, ReportFormat } from '../../../../utils/report_formats';
+import { REPORT_FORMATS, ReportFormat } from '@/utils/report_formats';
 
 const GenerateReport: NextPageWithLayout = () => {
     const router = useRouter();

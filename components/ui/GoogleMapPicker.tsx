@@ -4,7 +4,7 @@ import { Search, MapPin, Loader2, Navigation } from 'lucide-react';
 
 const LIBRARIES: ("places")[] = ["places"];
 
-const MAP_API_KEY = 'AIzaSyDwTBiBiGtJLrlbaiKzVN5BBCj8He1l5Zc';
+const MAP_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
 
 const mapContainerStyle = {
     width: '100%',

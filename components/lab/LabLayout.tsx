@@ -1,3 +1,4 @@
+import { signOut } from '@/lib/haClient';
 import React, { useState, useEffect, ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -62,7 +63,7 @@ export default function LabLayout({ children, fullWidth = false }: LabLayoutProp
 
     const handleLogout = () => {
         localStorage.removeItem('lab_user');
-        router.push('');
+        signOut().finally(() => { window.location.href = '/'; });
     };
 
     const navItems: NavItem[] = [

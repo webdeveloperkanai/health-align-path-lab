@@ -8,7 +8,7 @@ import {
     UserPlus, X, Wallet
 } from 'lucide-react';
 import { apiService } from '@/lib/ApiService';
-import { cloudinaryService } from '../../../lib/CloudinaryService';
+import { cloudinaryService } from '@/lib/CloudinaryService';
 import { toast } from 'react-toastify';
 import type { ReactElement } from 'react';
 import type { NextPageWithLayout } from '@/pages/_app';

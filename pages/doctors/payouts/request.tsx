@@ -3,7 +3,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { motion } from 'framer-motion';
 import { Stethoscope, ArrowLeft, Send } from 'lucide-react';
-import { apiService } from '../../../../lib/ApiService';
+import { apiService } from '@/lib/ApiService';
 import { toast } from 'react-toastify';
 import type { ReactElement } from 'react';
 import type { NextPageWithLayout } from '@/pages/_app';

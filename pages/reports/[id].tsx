@@ -2,12 +2,12 @@ import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { Loader2, ArrowLeft, Printer, FileText } from 'lucide-react';
-import { apiService } from '../../../lib/ApiService';
+import { apiService } from '@/lib/ApiService';
 import { toast } from 'react-toastify';
 import type { ReactElement } from 'react';
 import type { NextPageWithLayout } from '@/pages/_app';
 import LabLayout from '@/components/lab/LabLayout';
-import { REPORT_FORMATS, ReportFormat } from '../../../utils/report_formats';
+import { REPORT_FORMATS, ReportFormat } from '@/utils/report_formats';
 
 const ViewReport: NextPageWithLayout = () => {
     const router = useRouter();

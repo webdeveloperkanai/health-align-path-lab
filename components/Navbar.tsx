@@ -1,3 +1,4 @@
+import { signOut } from '@/lib/haClient';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -238,7 +239,8 @@ export default function Navbar() {
                         </Link>
                         <div className="border-t border-gray-100 dark:border-gray-700">
                           <motion.div
-                            onClick={() => {
+                            onClick={async () => {
+                              await signOut();
                               localStorage.removeItem('patient_user');
                               localStorage.removeItem('doctor_user');
                               localStorage.removeItem('pharmacy_user');
@@ -416,7 +418,8 @@ export default function Navbar() {
                       </Link>
 
                       <div
-                        onClick={() => {
+                        onClick={async () => {
+                              await signOut();
                           localStorage.removeItem('patient_user');
                           localStorage.removeItem('doctor_user');
                           localStorage.removeItem('pharmacy_user');

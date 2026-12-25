@@ -40,21 +40,15 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
         setError(null);
 
         try {
-            // Determine table based on category
-            let table = 'appointments';
-            if (itemData.category === 'medicine') table = 'medicine_orders';
-            if (itemData.category === 'lab_test') table = 'lab_bookings';
-            if (itemData.category === 'chamber' || itemData.category === 'lab') table = 'facility_inquiries';
-
-            const res = await apiService.create(table, {
-                customer_name: formData.name,
-                customer_phone: formData.phone,
-                customer_email: formData.email,
-                booking_date: formData.date,
-                item_id: itemData.id,
-                item_name: itemData.name,
-                category: itemData.category,
-                status: 'pending'
+            // The team calls back to confirm, so every request is saved as an enquiry
+            const res = await apiService.create('facility_inquiries', {
+                facility_id: String(itemData.id),
+                facility_name: itemData.name,
+                type: itemData.category,
+                name: formData.name,
+                phone: formData.phone,
+                email: formData.email,
+                date: formData.date
             });
 
             if (res.err) {

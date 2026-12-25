@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { haApi } from './haClient';
 
 interface LocationData {
     latitude: number | null;
@@ -40,17 +41,8 @@ export const LocationProvider: React.FC<LocationProviderProps> = ({ children }) 
 
     const reverseGeocode = async (lat: number, lng: number) => {
         try {
-            // Use our own API route to avoid CORS issues
-            const response = await fetch(
-                `/api/geocode?lat=${lat}&lng=${lng}`
-            );
-
-            if (!response.ok) {
-                throw new Error('Failed to fetch location');
-            }
-
-            const data = await response.json();
-            return data.city || 'Raiganj';
+            const res = await haApi('geocode', { lat, lng });
+            return res.data?.city || 'Raiganj';
         } catch (error) {
             console.error('Reverse geocoding error:', error);
             // Return default city on error
