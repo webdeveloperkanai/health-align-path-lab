@@ -20,28 +20,28 @@ const AgentPayoutRequest: NextPageWithLayout = () => {
             </Head>
 
             <div className="space-y-8">
-                <div className="pb-6 border-b border-gray-100 dark:border-gray-800">
+                <div className="pb-6 border-b border-gray-100">
                     <button
                         onClick={() => router.back()}
-                        className="flex items-center gap-2 text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors mb-2 text-sm font-bold"
+                        className="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors mb-2 text-sm font-bold"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         Back
                     </button>
-                    <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Request <span className="text-orange-500">Agent Payout</span></h1>
+                    <h1 className="text-3xl font-semibold text-gray-900">Request <span className="text-orange-500">Agent Payout</span></h1>
                     <p className="text-gray-500 font-medium">Initiate commission payouts for your registered agents</p>
                 </div>
 
-                <div className="bg-white dark:bg-gray-900 rounded-[2.5rem] p-10 border border-gray-100 dark:border-gray-800 shadow-xl shadow-gray-100/50 dark:shadow-none">
+                <div className="bg-white rounded-xl p-10 border border-gray-100 shadow-xl">
                     <div className="max-w-md mx-auto text-center space-y-6">
-                        <div className="w-20 h-20 bg-orange-50 dark:bg-orange-900/20 rounded-[2rem] flex items-center justify-center mx-auto">
+                        <div className="w-20 h-20 bg-orange-50 rounded-xl flex items-center justify-center mx-auto">
                             <Wallet className="w-10 h-10 text-orange-500" />
                         </div>
-                        <h2 className="text-2xl font-black">Coming Soon</h2>
-                        <p className="text-gray-500 font-medium italic">We are finalizing the automated payout system. You will soon be able to request and authorize agent payouts directly from here.</p>
+                        <h2 className="text-2xl font-semibold">Coming Soon</h2>
+                        <p className="text-gray-500 font-medium">We are finalizing the automated payout system. You will soon be able to request and authorize agent payouts directly from here.</p>
                         <button
                             onClick={() => router.back()}
-                            className="w-full py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl transition-all hover:scale-[1.02]"
+                            className="w-full py-4 bg-gray-900 text-white rounded-2xl font-semibold text-xs shadow-xl transition-all"
                         >
                             Return to Dashboard
                         </button>

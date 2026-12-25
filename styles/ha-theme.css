@@ -1,0 +1,87 @@
+/* Health Align web design system. Edit it in portal_ui/ and run portal_ui/sync.sh; the copies in the apps are overwritten.
+   Older pages use many Tailwind colours. Here each hue has one meaning: brand, neutral, good, waiting, danger, information.
+   Plain hex values keep the PDF exports working. */
+@theme {
+  --font-sans: 'Anek Latin', 'Anek Bangla', 'Anek Devanagari', system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --color-primary-50: #EDF6F4; --color-primary-100: #D9ECE7; --color-primary-200: #B4D8CF; --color-primary-300: #7FBCAF; --color-primary-400: #3F9484; --color-primary-500: #127A67; --color-primary-600: #0B6655; --color-primary-700: #095446; --color-primary-800: #084439; --color-primary-900: #06352D; --color-primary-950: #042520;
+  --color-secondary-50: #EDF6F4; --color-secondary-100: #D9ECE7; --color-secondary-200: #B4D8CF; --color-secondary-300: #7FBCAF; --color-secondary-400: #3F9484; --color-secondary-500: #127A67; --color-secondary-600: #0B6655; --color-secondary-700: #095446; --color-secondary-800: #084439; --color-secondary-900: #06352D; --color-secondary-950: #042520;
+  --color-accent-50: #EDF6F4; --color-accent-100: #D9ECE7; --color-accent-200: #B4D8CF; --color-accent-300: #7FBCAF; --color-accent-400: #3F9484; --color-accent-500: #127A67; --color-accent-600: #0B6655; --color-accent-700: #095446; --color-accent-800: #084439; --color-accent-900: #06352D; --color-accent-950: #042520;
+  --color-teal-50: #EDF6F4; --color-teal-100: #D9ECE7; --color-teal-200: #B4D8CF; --color-teal-300: #7FBCAF; --color-teal-400: #3F9484; --color-teal-500: #127A67; --color-teal-600: #0B6655; --color-teal-700: #095446; --color-teal-800: #084439; --color-teal-900: #06352D; --color-teal-950: #042520;
+  --color-emerald-50: #EDF6F4; --color-emerald-100: #D9ECE7; --color-emerald-200: #B4D8CF; --color-emerald-300: #7FBCAF; --color-emerald-400: #3F9484; --color-emerald-500: #127A67; --color-emerald-600: #0B6655; --color-emerald-700: #095446; --color-emerald-800: #084439; --color-emerald-900: #06352D; --color-emerald-950: #042520;
+  --color-brand-50: #EDF6F4; --color-brand-100: #D9ECE7; --color-brand-200: #B4D8CF; --color-brand-300: #7FBCAF; --color-brand-400: #3F9484; --color-brand-500: #127A67; --color-brand-600: #0B6655; --color-brand-700: #095446; --color-brand-800: #084439; --color-brand-900: #06352D; --color-brand-950: #042520;
+  --color-gray-50: #F5F7FA; --color-gray-100: #ECF0F5; --color-gray-200: #D9E0E9; --color-gray-300: #BCC7D4; --color-gray-400: #66758A; --color-gray-500: #55657B; --color-gray-600: #43536A; --color-gray-700: #304057; --color-gray-800: #1F2E45; --color-gray-900: #14233A; --color-gray-950: #0D1829;
+  --color-slate-50: #F5F7FA; --color-slate-100: #ECF0F5; --color-slate-200: #D9E0E9; --color-slate-300: #BCC7D4; --color-slate-400: #66758A; --color-slate-500: #55657B; --color-slate-600: #43536A; --color-slate-700: #304057; --color-slate-800: #1F2E45; --color-slate-900: #14233A; --color-slate-950: #0D1829;
+  --color-zinc-50: #F5F7FA; --color-zinc-100: #ECF0F5; --color-zinc-200: #D9E0E9; --color-zinc-300: #BCC7D4; --color-zinc-400: #66758A; --color-zinc-500: #55657B; --color-zinc-600: #43536A; --color-zinc-700: #304057; --color-zinc-800: #1F2E45; --color-zinc-900: #14233A; --color-zinc-950: #0D1829;
+  --color-neutral-50: #F5F7FA; --color-neutral-100: #ECF0F5; --color-neutral-200: #D9E0E9; --color-neutral-300: #BCC7D4; --color-neutral-400: #66758A; --color-neutral-500: #55657B; --color-neutral-600: #43536A; --color-neutral-700: #304057; --color-neutral-800: #1F2E45; --color-neutral-900: #14233A; --color-neutral-950: #0D1829;
+  --color-stone-50: #F5F7FA; --color-stone-100: #ECF0F5; --color-stone-200: #D9E0E9; --color-stone-300: #BCC7D4; --color-stone-400: #66758A; --color-stone-500: #55657B; --color-stone-600: #43536A; --color-stone-700: #304057; --color-stone-800: #1F2E45; --color-stone-900: #14233A; --color-stone-950: #0D1829;
+  --color-green-50: #EAF5EF; --color-green-100: #D6ECE0; --color-green-200: #AFD9C1; --color-green-300: #7FBF9B; --color-green-400: #3E9A68; --color-green-500: #248052; --color-green-600: #1B6E43; --color-green-700: #165A37; --color-green-800: #12482C; --color-green-900: #0E3822; --color-green-950: #082415;
+  --color-lime-50: #EAF5EF; --color-lime-100: #D6ECE0; --color-lime-200: #AFD9C1; --color-lime-300: #7FBF9B; --color-lime-400: #3E9A68; --color-lime-500: #248052; --color-lime-600: #1B6E43; --color-lime-700: #165A37; --color-lime-800: #12482C; --color-lime-900: #0E3822; --color-lime-950: #082415;
+  --color-amber-50: #FEF7E8; --color-amber-100: #FCEFD2; --color-amber-200: #F6DDA6; --color-amber-300: #E9C06A; --color-amber-400: #C98A1E; --color-amber-500: #A66600; --color-amber-600: #8A5300; --color-amber-700: #6F4300; --color-amber-800: #563400; --color-amber-900: #402700; --color-amber-950: #2A1900;
+  --color-yellow-50: #FEF7E8; --color-yellow-100: #FCEFD2; --color-yellow-200: #F6DDA6; --color-yellow-300: #E9C06A; --color-yellow-400: #C98A1E; --color-yellow-500: #A66600; --color-yellow-600: #8A5300; --color-yellow-700: #6F4300; --color-yellow-800: #563400; --color-yellow-900: #402700; --color-yellow-950: #2A1900;
+  --color-orange-50: #FEF7E8; --color-orange-100: #FCEFD2; --color-orange-200: #F6DDA6; --color-orange-300: #E9C06A; --color-orange-400: #C98A1E; --color-orange-500: #A66600; --color-orange-600: #8A5300; --color-orange-700: #6F4300; --color-orange-800: #563400; --color-orange-900: #402700; --color-orange-950: #2A1900;
+  --color-red-50: #FDF2F1; --color-red-100: #FBE7E5; --color-red-200: #F4C9C5; --color-red-300: #E79A94; --color-red-400: #D5605A; --color-red-500: #C5352C; --color-red-600: #B3261E; --color-red-700: #921E18; --color-red-800: #731813; --color-red-900: #57120E; --color-red-950: #380B09;
+  --color-rose-50: #FDF2F1; --color-rose-100: #FBE7E5; --color-rose-200: #F4C9C5; --color-rose-300: #E79A94; --color-rose-400: #D5605A; --color-rose-500: #C5352C; --color-rose-600: #B3261E; --color-rose-700: #921E18; --color-rose-800: #731813; --color-rose-900: #57120E; --color-rose-950: #380B09;
+  --color-blue-50: #EFF4FB; --color-blue-100: #DFE9F7; --color-blue-200: #BFD3EE; --color-blue-300: #8FB0DE; --color-blue-400: #5583C4; --color-blue-500: #2A5CA8; --color-blue-600: #17458F; --color-blue-700: #133975; --color-blue-800: #102E5E; --color-blue-900: #0C2347; --color-blue-950: #08172F;
+  --color-indigo-50: #EFF4FB; --color-indigo-100: #DFE9F7; --color-indigo-200: #BFD3EE; --color-indigo-300: #8FB0DE; --color-indigo-400: #5583C4; --color-indigo-500: #2A5CA8; --color-indigo-600: #17458F; --color-indigo-700: #133975; --color-indigo-800: #102E5E; --color-indigo-900: #0C2347; --color-indigo-950: #08172F;
+  --color-sky-50: #EFF4FB; --color-sky-100: #DFE9F7; --color-sky-200: #BFD3EE; --color-sky-300: #8FB0DE; --color-sky-400: #5583C4; --color-sky-500: #2A5CA8; --color-sky-600: #17458F; --color-sky-700: #133975; --color-sky-800: #102E5E; --color-sky-900: #0C2347; --color-sky-950: #08172F;
+  --color-cyan-50: #EFF4FB; --color-cyan-100: #DFE9F7; --color-cyan-200: #BFD3EE; --color-cyan-300: #8FB0DE; --color-cyan-400: #5583C4; --color-cyan-500: #2A5CA8; --color-cyan-600: #17458F; --color-cyan-700: #133975; --color-cyan-800: #102E5E; --color-cyan-900: #0C2347; --color-cyan-950: #08172F;
+  --color-violet-50: #EFF4FB; --color-violet-100: #DFE9F7; --color-violet-200: #BFD3EE; --color-violet-300: #8FB0DE; --color-violet-400: #5583C4; --color-violet-500: #2A5CA8; --color-violet-600: #17458F; --color-violet-700: #133975; --color-violet-800: #102E5E; --color-violet-900: #0C2347; --color-violet-950: #08172F;
+  --color-purple-50: #EFF4FB; --color-purple-100: #DFE9F7; --color-purple-200: #BFD3EE; --color-purple-300: #8FB0DE; --color-purple-400: #5583C4; --color-purple-500: #2A5CA8; --color-purple-600: #17458F; --color-purple-700: #133975; --color-purple-800: #102E5E; --color-purple-900: #0C2347; --color-purple-950: #08172F;
+  --color-fuchsia-50: #EFF4FB; --color-fuchsia-100: #DFE9F7; --color-fuchsia-200: #BFD3EE; --color-fuchsia-300: #8FB0DE; --color-fuchsia-400: #5583C4; --color-fuchsia-500: #2A5CA8; --color-fuchsia-600: #17458F; --color-fuchsia-700: #133975; --color-fuchsia-800: #102E5E; --color-fuchsia-900: #0C2347; --color-fuchsia-950: #08172F;
+  --color-pink-50: #EFF4FB; --color-pink-100: #DFE9F7; --color-pink-200: #BFD3EE; --color-pink-300: #8FB0DE; --color-pink-400: #5583C4; --color-pink-500: #2A5CA8; --color-pink-600: #17458F; --color-pink-700: #133975; --color-pink-800: #102E5E; --color-pink-900: #0C2347; --color-pink-950: #08172F;
+  --color-primary: #0B6655; --color-primary-dark: #095446; --color-secondary: #0B6655;
+  --color-page: #F2F5F9; --color-surface: #FFFFFF; --color-surface-muted: #F5F7FA; --color-surface-hover: #ECF0F5;
+  --color-ink: #14233A; --color-muted: #55657B; --color-line: #D9E0E9; --color-border-soft: #D9E0E9;
+  --color-background: #FFFFFF; --color-foreground: #14233A;
+  --color-health-green: #1B6E43; --color-health-blue: #17458F; --color-health-purple: #17458F; --color-health-pink: #17458F; --color-health-orange: #8A5300; --color-health-red: #B3261E;
+
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 8px; --radius-2xl: 10px; --radius-3xl: 12px; --radius-4xl: 12px;
+  --font-weight-black: 700; --font-weight-extrabold: 700; --font-weight-bold: 600; --font-weight-semibold: 600;
+  --tracking-tighter: 0; --tracking-tight: 0; --tracking-wide: 0; --tracking-wider: 0; --tracking-widest: 0;
+  --text-xs: 0.8125rem; --text-xs--line-height: 1.2rem;
+  --text-sm: 0.9375rem; --text-sm--line-height: 1.4rem;
+  --text-base: 1rem; --text-lg: 1.125rem; --text-xl: 1.25rem;
+  --text-2xl: 1.5rem; --text-2xl--line-height: 1.25; --text-3xl: 1.75rem; --text-3xl--line-height: 1.2;
+  --text-4xl: 2rem; --text-4xl--line-height: 1.2; --text-5xl: 2.5rem; --text-5xl--line-height: 1.12;
+  --text-6xl: 3rem; --text-6xl--line-height: 1.08; --text-7xl: 3.25rem; --text-7xl--line-height: 1.06; --text-8xl: 3.5rem; --text-8xl--line-height: 1.05;
+
+  /* Panels are separated by a line; only things that float above the page have a shadow. */
+  --shadow-xs: none; --shadow-sm: none; --shadow: none; --shadow-md: none; --shadow-lg: none;
+  --shadow-xl: 0 8px 28px rgb(20 35 58 / 0.12); --shadow-2xl: 0 16px 48px rgb(20 35 58 / 0.18);
+  --shadow-soft: none; --shadow-glow: none; --shadow-card: none; --shadow-premium: none; --shadow-feature: none;
+}
+
+/* The portals are light only. Any leftover dark: class never applies. */
+@custom-variant dark (&:where(.ha-never-dark, .ha-never-dark *));
+:root { color-scheme: light; }
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button:not(:disabled), [role='button'], summary, select { cursor: pointer; }
+  h1, h2, h3 { text-wrap: balance; }
+  input, select, textarea { font: inherit; }
+  :focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+  ::selection { background: var(--color-brand-200); }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .ha-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.4rem 1rem; border: 1px solid transparent; border-radius: 8px; font-weight: 600; font-size: 0.9375rem; line-height: 1.25; white-space: nowrap; transition: background-color 0.12s, border-color 0.12s; }
+  .ha-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .ha-btn-primary { background: var(--color-brand-600); color: #fff; }
+  .ha-btn-primary:hover:not(:disabled) { background: var(--color-brand-700); }
+  .ha-btn-plain { background: #fff; border-color: var(--color-gray-300); color: var(--color-ink); }
+  .ha-btn-plain:hover:not(:disabled) { background: var(--color-gray-50); border-color: var(--color-gray-400); }
+  .ha-btn-danger { background: #fff; border-color: var(--color-red-200); color: var(--color-red-600); }
+  .ha-btn-danger:hover:not(:disabled) { background: var(--color-red-50); }
+  .ha-btn-quiet { color: var(--color-brand-700); padding-inline: 0.6rem; }
+  .ha-btn-quiet:hover:not(:disabled) { background: var(--color-brand-50); }
+  .ha-input { width: 100%; min-height: 2.5rem; padding: 0.45rem 0.75rem; border: 1px solid var(--color-gray-300); border-radius: 8px; background: #fff; color: var(--color-ink); font-size: 0.9375rem; }
+  .ha-input::placeholder { color: var(--color-gray-400); }
+  .ha-input:focus { outline: 2px solid var(--color-brand-600); outline-offset: -1px; border-color: transparent; }
+  .ha-panel { background: #fff; border: 1px solid var(--color-line); border-radius: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }

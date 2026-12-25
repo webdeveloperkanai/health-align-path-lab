@@ -114,7 +114,7 @@ export default function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         className={`fixed w-full z-50 transition-all duration-300 print:hidden ${is_scrolled
-          ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg shadow-lg'
+          ? 'bg-white shadow-lg'
           : 'bg-transparent'
           }`}
       >
@@ -145,7 +145,7 @@ export default function Navbar() {
                 >
                   <Link href={link.href}>
                     <motion.span
-                      className="text-gray-700 dark:text-gray-200 hover:text-primary-500 dark:hover:text-primary-400 font-medium cursor-pointer flex items-center"
+                      className="text-gray-700 hover:text-primary-500 font-medium cursor-pointer flex items-center"
                       whileHover={{ y: -2 }}
                     >
                       {link.name}
@@ -161,16 +161,16 @@ export default function Navbar() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
-                        className="absolute top-full left-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden"
+                        className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden"
                       >
                         {link.submenu.map((item, idx) => (
                           <Link href={item.href} key={idx}>
                             <motion.div
-                              className="flex items-center space-x-3 px-4 py-3 hover:bg-primary-50 dark:hover:bg-gray-700 cursor-pointer"
+                              className="flex items-center space-x-3 px-4 py-3 hover:bg-primary-50 cursor-pointer"
                               whileHover={{ x: 5 }}
                             >
                               <item.icon className="w-5 h-5 text-primary-500" />
-                              <span className="text-gray-700 dark:text-gray-200">{item.name}</span>
+                              <span className="text-gray-700">{item.name}</span>
                             </motion.div>
                           </Link>
                         ))}
@@ -190,14 +190,14 @@ export default function Navbar() {
                 >
                   <div className="flex items-center space-x-3 cursor-pointer">
                     <div className="text-right">
-                      <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                      <div className="text-sm font-semibold text-gray-900">
                         Logged in as {user_role}
                       </div>
-                      <div className="text-xs text-gray-600 dark:text-gray-400">
+                      <div className="text-xs text-gray-600">
                         {user_data.name || user_data.full_name || 'User'}
                       </div>
                     </div>
-                    <div className="w-10 h-10 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold">
                       {(user_data.name || user_data.full_name || 'U').charAt(0).toUpperCase()}
                     </div>
                   </div>
@@ -208,36 +208,36 @@ export default function Navbar() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
-                        className="absolute top-full right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden z-50"
+                        className="absolute top-full right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-50"
                       >
                         <Link href={`/${user_role.toLowerCase()}/dashboard`}>
                           <motion.div
-                            className="flex items-center space-x-3 px-4 py-3 hover:bg-primary-50 dark:hover:bg-gray-700 cursor-pointer"
+                            className="flex items-center space-x-3 px-4 py-3 hover:bg-primary-50 cursor-pointer"
                             whileHover={{ x: 5 }}
                           >
                             <LayoutDashboard className="w-5 h-5 text-primary-500" />
-                            <span className="text-gray-700 dark:text-gray-200">Dashboard</span>
+                            <span className="text-gray-700">Dashboard</span>
                           </motion.div>
                         </Link>
                         <Link href={`/${user_role.toLowerCase()}/profile`}>
                           <motion.div
-                            className="flex items-center space-x-3 px-4 py-3 hover:bg-primary-50 dark:hover:bg-gray-700 cursor-pointer"
+                            className="flex items-center space-x-3 px-4 py-3 hover:bg-primary-50 cursor-pointer"
                             whileHover={{ x: 5 }}
                           >
                             <User className="w-5 h-5 text-primary-500" />
-                            <span className="text-gray-700 dark:text-gray-200">Profile</span>
+                            <span className="text-gray-700">Profile</span>
                           </motion.div>
                         </Link>
                         <Link href={`/${user_role.toLowerCase()}/settings`}>
                           <motion.div
-                            className="flex items-center space-x-3 px-4 py-3 hover:bg-primary-50 dark:hover:bg-gray-700 cursor-pointer"
+                            className="flex items-center space-x-3 px-4 py-3 hover:bg-primary-50 cursor-pointer"
                             whileHover={{ x: 5 }}
                           >
                             <Settings className="w-5 h-5 text-primary-500" />
-                            <span className="text-gray-700 dark:text-gray-200">Settings</span>
+                            <span className="text-gray-700">Settings</span>
                           </motion.div>
                         </Link>
-                        <div className="border-t border-gray-100 dark:border-gray-700">
+                        <div className="border-t border-gray-100">
                           <motion.div
                             onClick={async () => {
                               await signOut();
@@ -249,11 +249,11 @@ export default function Navbar() {
                               localStorage.removeItem('delivery_user');
                               window.location.href = '/';
                             }}
-                            className="flex items-center space-x-3 px-4 py-3 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer"
+                            className="flex items-center space-x-3 px-4 py-3 hover:bg-red-50 cursor-pointer"
                             whileHover={{ x: 5 }}
                           >
                             <LogOut className="w-5 h-5 text-red-500" />
-                            <span className="text-red-600 dark:text-red-400 font-medium">Logout</span>
+                            <span className="text-red-600 font-medium">Logout</span>
                           </motion.div>
                         </div>
                       </motion.div>
@@ -263,7 +263,7 @@ export default function Navbar() {
               ) : (
                 <Link href="/login">
                   <motion.button
-                    className="px-6 py-2.5 bg-gradient-to-r from-primary-500 to-accent-500 text-white font-semibold rounded-full shadow-lg shadow-primary-500/30"
+                    className="px-6 py-2.5 bg-primary-500 text-white font-semibold rounded-full shadow-lg"
                     whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(0, 175, 175, 0.4)' }}
                     whileTap={{ scale: 0.95 }}
                   >
@@ -276,7 +276,7 @@ export default function Navbar() {
             <div className="lg:hidden flex items-center space-x-4">
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 text-gray-700 dark:text-gray-200"
+                className="p-2 text-gray-700"
               >
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -301,9 +301,9 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.3 }}
-              className="lg:hidden fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-white dark:bg-gray-900 z-50 shadow-2xl overflow-y-auto"
+              className="lg:hidden fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-white z-50 shadow-2xl overflow-y-auto"
             >
-              <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-800">
+              <div className="flex items-center justify-between p-4 border-b border-gray-100">
                 <Link href="/" onClick={close_mobile_menu}>
                   <div className="flex items-center space-x-2">
                     <Image
@@ -317,7 +317,7 @@ export default function Navbar() {
                 </Link>
                 <button
                   onClick={close_mobile_menu}
-                  className="p-2 text-gray-700 dark:text-gray-200"
+                  className="p-2 text-gray-700"
                 >
                   <X className="w-6 h-6" />
                 </button>
@@ -330,7 +330,7 @@ export default function Navbar() {
                       <>
                         <button
                           onClick={() => set_mobile_submenu_open(mobile_submenu_open === link.name ? null : link.name)}
-                          className="w-full flex items-center justify-between px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-medium"
+                          className="w-full flex items-center justify-between px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
                         >
                           <span>{link.name}</span>
                           <ChevronDown className={`w-5 h-5 transition-transform ${mobile_submenu_open === link.name ? 'rotate-180' : ''}`} />
@@ -347,7 +347,7 @@ export default function Navbar() {
                               <div className="ml-4 py-2 space-y-1">
                                 {link.submenu.map((item, idx) => (
                                   <Link href={item.href} key={idx} onClick={close_mobile_menu}>
-                                    <div className="flex items-center space-x-3 px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg">
+                                    <div className="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
                                       <item.icon className="w-5 h-5 text-primary-500" />
                                       <span>{item.name}</span>
                                     </div>
@@ -360,7 +360,7 @@ export default function Navbar() {
                       </>
                     ) : (
                       <Link href={link.href} onClick={close_mobile_menu}>
-                        <div className="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-medium">
+                        <div className="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg font-medium">
                           {link.name}
                         </div>
                       </Link>
@@ -368,9 +368,9 @@ export default function Navbar() {
                   </div>
                 ))}
 
-                <div className="pt-4 border-t border-gray-100 dark:border-gray-800">
+                <div className="pt-4 border-t border-gray-100">
                   <Link href="/press" onClick={close_mobile_menu}>
-                    <div className="flex items-center space-x-3 px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg">
+                    <div className="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
                       <Newspaper className="w-5 h-5 text-primary-500" />
                       <span>Press & Media</span>
                     </div>
@@ -380,16 +380,16 @@ export default function Navbar() {
                 <div className="pt-4">
                   {user_data && user_role ? (
                     <div className="space-y-2">
-                      <div className="px-4 py-4 bg-gradient-to-r from-primary-500/10 to-accent-500/10 rounded-xl border border-primary-500/20">
+                      <div className="px-4 py-4 bg-primary-500/10 rounded-xl border border-primary-500/20">
                         <div className="flex items-center space-x-3">
-                          <div className="w-12 h-12 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                          <div className="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
                             {(user_data.name || user_data.full_name || 'U').charAt(0).toUpperCase()}
                           </div>
                           <div className="flex-1">
-                            <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                            <div className="text-sm font-semibold text-gray-900">
                               Logged in as {user_role}
                             </div>
-                            <div className="text-xs text-gray-600 dark:text-gray-400">
+                            <div className="text-xs text-gray-600">
                               {user_data.name || user_data.full_name || 'User'}
                             </div>
                           </div>
@@ -397,23 +397,23 @@ export default function Navbar() {
                       </div>
 
                       <Link href={`/${user_role.toLowerCase()}/dashboard`} onClick={close_mobile_menu}>
-                        <div className="flex items-center space-x-3 px-4 py-3 bg-white dark:bg-gray-800 rounded-lg hover:bg-primary-50 dark:hover:bg-gray-700">
+                        <div className="flex items-center space-x-3 px-4 py-3 bg-white rounded-lg hover:bg-primary-50">
                           <LayoutDashboard className="w-5 h-5 text-primary-500" />
-                          <span className="text-gray-700 dark:text-gray-200 font-medium">Dashboard</span>
+                          <span className="text-gray-700 font-medium">Dashboard</span>
                         </div>
                       </Link>
 
                       <Link href={`/${user_role.toLowerCase()}/profile`} onClick={close_mobile_menu}>
-                        <div className="flex items-center space-x-3 px-4 py-3 bg-white dark:bg-gray-800 rounded-lg hover:bg-primary-50 dark:hover:bg-gray-700">
+                        <div className="flex items-center space-x-3 px-4 py-3 bg-white rounded-lg hover:bg-primary-50">
                           <User className="w-5 h-5 text-primary-500" />
-                          <span className="text-gray-700 dark:text-gray-200 font-medium">Profile</span>
+                          <span className="text-gray-700 font-medium">Profile</span>
                         </div>
                       </Link>
 
                       <Link href={`/${user_role.toLowerCase()}/settings`} onClick={close_mobile_menu}>
-                        <div className="flex items-center space-x-3 px-4 py-3 bg-white dark:bg-gray-800 rounded-lg hover:bg-primary-50 dark:hover:bg-gray-700">
+                        <div className="flex items-center space-x-3 px-4 py-3 bg-white rounded-lg hover:bg-primary-50">
                           <Settings className="w-5 h-5 text-primary-500" />
-                          <span className="text-gray-700 dark:text-gray-200 font-medium">Settings</span>
+                          <span className="text-gray-700 font-medium">Settings</span>
                         </div>
                       </Link>
 
@@ -428,17 +428,17 @@ export default function Navbar() {
                           localStorage.removeItem('delivery_user');
                           window.location.href = '/';
                         }}
-                        className="flex items-center space-x-3 px-4 py-3 bg-red-50 dark:bg-red-900/20 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 cursor-pointer"
+                        className="flex items-center space-x-3 px-4 py-3 bg-red-50 rounded-lg hover:bg-red-100 cursor-pointer"
                       >
                         <LogOut className="w-5 h-5 text-red-500" />
-                        <span className="text-red-600 dark:text-red-400 font-semibold">Logout</span>
+                        <span className="text-red-600 font-semibold">Logout</span>
                       </div>
                     </div>
                   ) : (
                     <Link href="/login" onClick={close_mobile_menu}>
                       <motion.div
                         whileTap={{ scale: 0.98 }}
-                        className="block px-4 py-4 bg-gradient-to-r from-primary-500 to-accent-500 text-white text-center font-semibold rounded-xl shadow-lg"
+                        className="block px-4 py-4 bg-primary-500 text-white text-center font-semibold rounded-xl shadow-lg"
                       >
                         Login
                       </motion.div>

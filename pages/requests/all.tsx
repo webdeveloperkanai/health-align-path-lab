@@ -1,27 +1,8 @@
 import type { ReactElement } from 'react';
 import type { NextPageWithLayout } from '@/pages/_app';
-import Head from 'next/head';
 import LabLayout from '@/components/lab/LabLayout';
-import RequestList from '@/components/lab/RequestList';
+import WorkList from '@/components/lab/WorkList';
 
-const AllRequests: NextPageWithLayout = () => {
-    return (
-        <>
-            <Head>
-                <title>All Requests | Lab Portal</title>
-            </Head>
-            <RequestList
-                title="All Requests"
-                description="Complete history of all diagnostic requests."
-                initialStatus="all"
-                patientWise={true}
-            />
-        </>
-    );
-};
-
-AllRequests.getLayout = function getLayout(page: ReactElement) {
-    return <LabLayout fullWidth={true}>{page}</LabLayout>;
-};
-
-export default AllRequests;
+const Page: NextPageWithLayout = () => <WorkList stage="all" />;
+Page.getLayout = (page: ReactElement) => <LabLayout>{page}</LabLayout>;
+export default Page;

@@ -51,8 +51,8 @@ const social_links = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-gray-50 dark:bg-gray-900 pt-20 pb-10 overflow-hidden print:hidden">
-      <div className="absolute inset-0 bg-mesh opacity-50" />
+    <footer className="relative bg-gray-50 pt-20 pb-10 overflow-hidden print:hidden">
+      <div className="absolute inset-0 opacity-50" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
@@ -72,21 +72,21 @@ export default function Footer() {
               </motion.div>
             </Link>
 
-            <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-md">
+            <p className="text-gray-600 mb-6 max-w-md">
               Revolutionizing healthcare with a unified platform connecting patients, doctors,
               hospitals, pharmacies, labs, and delivery partners.
             </p>
 
             <div className="space-y-3 mb-6">
-              <div className="flex items-center space-x-3 text-gray-600 dark:text-gray-400">
+              <div className="flex items-center space-x-3 text-gray-600">
                 <Mail className="w-5 h-5 text-primary-500" />
                 <span>support@healthalign.in</span>
               </div>
-              <div className="flex items-center space-x-3 text-gray-600 dark:text-gray-400">
+              <div className="flex items-center space-x-3 text-gray-600">
                 <Phone className="w-5 h-5 text-primary-500" />
                 <span>+91 7098656818, +91 8101 979855</span>
               </div>
-              <div className="flex items-center space-x-3 text-gray-600 dark:text-gray-400">
+              <div className="flex items-center space-x-3 text-gray-600">
                 <MapPin className="w-5 h-5 text-primary-500" />
                 <span>N.S. Colony, Raiganj, Uttar Dinajpur, West Bengal, India - 733134</span>
               </div>
@@ -97,23 +97,23 @@ export default function Footer() {
                 <motion.a
                   key={idx}
                   href={social.href}
-                  className="p-2 bg-gray-100 dark:bg-gray-800 rounded-full text-black dark:text-white hover:bg-primary-100 dark:hover:bg-primary-900 hover:text-primary-500"
+                  className="p-2 bg-gray-100 rounded-full text-black hover:bg-primary-100 hover:text-primary-500"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.9 }}
                 >
-                  <social.icon className="w-5 h-5 text-black dark:text-white" />
+                  <social.icon className="w-5 h-5 text-black" />
                 </motion.a>
               ))}
             </div>
           </div>
 
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Solutions</h4>
+            <h4 className="font-semibold text-gray-900 mb-4">Solutions</h4>
             <ul className="space-y-3">
               {footer_links.solutions.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href}>
-                    <span className="text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 cursor-pointer transition-colors">
+                    <span className="text-gray-600 hover:text-primary-500 cursor-pointer transition-colors">
                       {link.name}
                     </span>
                   </Link>
@@ -123,12 +123,12 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Company</h4>
+            <h4 className="font-semibold text-gray-900 mb-4">Company</h4>
             <ul className="space-y-3">
               {footer_links.company.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href}>
-                    <span className="text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 cursor-pointer transition-colors">
+                    <span className="text-gray-600 hover:text-primary-500 cursor-pointer transition-colors">
                       {link.name}
                     </span>
                   </Link>
@@ -138,12 +138,12 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Registration</h4>
+            <h4 className="font-semibold text-gray-900 mb-4">Registration</h4>
             <ul className="space-y-3">
               {footer_links.register.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href}>
-                    <span className="text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 cursor-pointer transition-colors">
+                    <span className="text-gray-600 hover:text-primary-500 cursor-pointer transition-colors">
                       {link.name}
                     </span>
                   </Link>
@@ -153,12 +153,12 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Legal</h4>
+            <h4 className="font-semibold text-gray-900 mb-4">Legal</h4>
             <ul className="space-y-3">
               {footer_links.legal.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href}>
-                    <span className="text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 cursor-pointer transition-colors">
+                    <span className="text-gray-600 hover:text-primary-500 cursor-pointer transition-colors">
                       {link.name}
                     </span>
                   </Link>
@@ -168,10 +168,10 @@ export default function Footer() {
           </div>
 
           <div className="mt-8">
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Download App</h4>
+            <h4 className="font-semibold text-gray-900 mb-4">Download App</h4>
             <div className="space-y-2">
               <motion.button
-                className="flex items-center space-x-2 px-4 py-2 bg-black dark:bg-white text-white dark:text-black rounded-lg w-full"
+                className="flex items-center space-x-2 px-4 py-2 bg-black text-white rounded-lg w-full"
                 whileHover={{ scale: 1.02 }}
               >
                 <Apple className="w-5 h-5" />
@@ -181,7 +181,7 @@ export default function Footer() {
                 </div>
               </motion.button>
               <motion.button
-                className="flex items-center space-x-2 px-4 py-2 bg-black dark:bg-white text-white dark:text-black rounded-lg w-full"
+                className="flex items-center space-x-2 px-4 py-2 bg-black text-white rounded-lg w-full"
                 whileHover={{ scale: 1.02 }}
                 onClick={() => window.open('https://play.google.com/store/apps/details?id=com.devsecit.healthalign', '_blank')}
               >
@@ -195,13 +195,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-200 dark:border-gray-800 pt-8">
+        <div className="border-t border-gray-200 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between">
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
+            <p className="text-gray-600 text-sm">
               &copy; 2025 Health Align. All rights reserved. Experience the future of healthcare today.
             </p>
             <div className="flex items-center space-x-4 mt-4 md:mt-0">
-              <span className="text-gray-500 dark:text-gray-500 text-sm">
+              <span className="text-gray-500 text-sm">
                 Made with <Heart className="w-4 h-4 text-red-500 inline" /> for better healthcare
               </span>
             </div>

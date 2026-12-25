@@ -1,22 +1,8 @@
 import type { ReactElement } from 'react';
 import type { NextPageWithLayout } from '@/pages/_app';
-import Head from 'next/head';
 import LabLayout from '@/components/lab/LabLayout';
-import ProcessingSampleList from '@/components/lab/ProcessingSampleList';
+import WorkList from '@/components/lab/WorkList';
 
-const ProcessingRequests: NextPageWithLayout = () => {
-    return (
-        <>
-            <Head>
-                <title>Processing Requests | Lab Portal</title>
-            </Head>
-            <ProcessingSampleList />
-        </>
-    );
-};
-
-ProcessingRequests.getLayout = function getLayout(page: ReactElement) {
-    return <LabLayout fullWidth={true}>{page}</LabLayout>;
-};
-
-export default ProcessingRequests;
+const Page: NextPageWithLayout = () => <WorkList stage="processing" />;
+Page.getLayout = (page: ReactElement) => <LabLayout>{page}</LabLayout>;
+export default Page;

@@ -69,16 +69,16 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-gray-950/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-gray-950/80">
             <motion.div
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                className="relative w-full max-w-xl bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-2xl border border-gray-100 dark:border-gray-800 overflow-hidden"
+                className="relative w-full max-w-xl bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden"
             >
                 <button
                     onClick={onClose}
-                    className="absolute right-6 top-6 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors z-10"
+                    className="absolute right-6 top-6 p-2 rounded-full hover:bg-gray-100 transition-colors z-10"
                 >
                     <X className="w-5 h-5 text-gray-400" />
                 </button>
@@ -94,19 +94,19 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
                             >
                                 <div className="mb-8">
                                     <div className="flex items-center gap-2 mb-2">
-                                        <span className="text-[10px] font-bold uppercase tracking-widest text-primary-500">Secure Checkout</span>
+                                        <span className="text-xs font-bold text-primary-500">Secure Checkout</span>
                                         <ShieldCheck className="w-3 h-3 text-primary-500" />
                                     </div>
-                                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Complete your request</h2>
-                                    <p className="text-gray-500 dark:text-gray-400 mt-2">
-                                        Requesting for: <span className="font-bold text-gray-900 dark:text-white">{itemData.name}</span>
+                                    <h2 className="text-3xl font-bold text-gray-900">Complete your request</h2>
+                                    <p className="text-gray-500 mt-2">
+                                        Requesting for: <span className="font-bold text-gray-900">{itemData.name}</span>
                                     </p>
                                 </div>
 
                                 <form onSubmit={handleSubmit} className="space-y-6">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold uppercase tracking-widest text-gray-400 ml-1">Full Name</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Full Name</label>
                                             <div className="relative">
                                                 <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                                                 <input
@@ -115,13 +115,13 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
                                                     placeholder="Enter your full name"
                                                     value={formData.name}
                                                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                                    className="w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all text-gray-900 dark:text-white outline-none"
+                                                    className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all text-gray-900 outline-none"
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold uppercase tracking-widest text-gray-400 ml-1">Phone Number</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Phone Number</label>
                                             <div className="relative">
                                                 <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                                                 <input
@@ -130,7 +130,7 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
                                                     placeholder="Enter your phone number"
                                                     value={formData.phone}
                                                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                                    className="w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all text-gray-900 dark:text-white outline-none"
+                                                    className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all text-gray-900 outline-none"
                                                 />
                                             </div>
                                         </div>
@@ -138,7 +138,7 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold uppercase tracking-widest text-gray-400 ml-1">Preferred Date</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Preferred Date</label>
                                             <div className="relative">
                                                 <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
                                                 <input
@@ -147,13 +147,13 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
                                                     min={new Date().toISOString().split('T')[0]}
                                                     value={formData.date}
                                                     onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                                                    className="w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all text-gray-900 dark:text-white outline-none appearance-none"
+                                                    className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all text-gray-900 outline-none appearance-none"
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold uppercase tracking-widest text-gray-400 ml-1">Email Address (Optional)</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Email Address (Optional)</label>
                                             <div className="relative">
                                                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                                                 <input
@@ -161,14 +161,14 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
                                                     placeholder="Enter your email address"
                                                     value={formData.email}
                                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                                    className="w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all text-gray-900 dark:text-white outline-none"
+                                                    className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all text-gray-900 outline-none"
                                                 />
                                             </div>
                                         </div>
                                     </div>
 
                                     {error && (
-                                        <div className="p-4 bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 rounded-xl">
+                                        <div className="p-4 bg-red-50 border border-red-100 rounded-xl">
                                             <p className="text-sm text-red-500 font-medium">{error}</p>
                                         </div>
                                     )}
@@ -176,7 +176,7 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
                                     <button
                                         type="submit"
                                         disabled={loading}
-                                        className="w-full py-5 bg-primary-500 text-white font-bold rounded-2xl hover:bg-primary-600 active:scale-[0.98] transition-all flex items-center justify-center gap-3 shadow-xl shadow-primary-500/20 disabled:opacity-50 mt-4"
+                                        className="w-full py-5 bg-primary-500 text-white font-bold rounded-2xl hover:bg-primary-600 transition-all flex items-center justify-center gap-3 shadow-xl disabled:opacity-50 mt-4"
                                     >
                                         {loading ? (
                                             <>
@@ -191,7 +191,7 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
                                         )}
                                     </button>
 
-                                    <p className="text-[10px] text-center text-gray-400 font-medium px-8 italic">
+                                    <p className="text-xs text-center text-gray-400 font-medium px-8">
                                         By continuing, you agree to our terms of service and allow Health Align to contact you regarding this booking.
                                     </p>
                                 </form>
@@ -207,12 +207,12 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
                                     <CheckCircle className="w-12 h-12 text-green-500" />
                                 </div>
 
-                                <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight mb-2">Booking Confirmed!</h2>
-                                <div className="inline-block px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-xl mb-8">
-                                    <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Order Reference: <span className="text-gray-900 dark:text-white">#{orderId}</span></p>
+                                <h2 className="text-3xl font-bold text-gray-900 mb-2">Booking Confirmed!</h2>
+                                <div className="inline-block px-4 py-2 bg-gray-100 rounded-xl mb-8">
+                                    <p className="text-xs font-bold text-gray-400">Order Reference: <span className="text-gray-900">#{orderId}</span></p>
                                 </div>
 
-                                <div className="bg-primary-500/5 dark:bg-primary-500/10 rounded-[2.5rem] p-8 border border-primary-500/10 mb-8">
+                                <div className="bg-primary-500/5 rounded-xl p-8 border border-primary-500/10 mb-8">
                                     <div className="flex flex-col md:flex-row items-center gap-8 justify-center">
                                         <div className="p-4 bg-white rounded-3xl shadow-xl">
                                             <img
@@ -222,13 +222,13 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
                                             />
                                         </div>
                                         <div className="text-left space-y-4 max-w-xs">
-                                            <h3 className="font-bold text-gray-900 dark:text-white text-xl leading-tight">Manage your booking on the go</h3>
+                                            <h3 className="font-bold text-gray-900 text-xl leading-tight">Manage your booking on the go</h3>
                                             <p className="text-sm text-gray-500 leading-relaxed font-medium">Scan the QR code or click below to download the Health Align app for real-time tracking.</p>
                                             <a
                                                 href={APP_LINK}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-2xl font-bold text-sm hover:scale-105 transition-all shadow-lg"
+                                                className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-2xl font-bold text-sm transition-all shadow-lg"
                                             >
                                                 <Download className="w-4 h-4" />
                                                 Get the App
@@ -239,7 +239,7 @@ export default function BookingModal({ isOpen, onClose, itemData, onSuccess }: B
 
                                 <button
                                     onClick={onClose}
-                                    className="text-sm font-bold text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                                    className="text-sm font-bold text-gray-400 hover:text-gray-900 transition-colors"
                                 >
                                     Dismiss and return
                                 </button>

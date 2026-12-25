@@ -31,9 +31,25 @@ export const verifyOtp = (phone: string, module: Module, otp: string, name?: str
 export const registerAccount = (signup_token: string, details: object) => haApi('auth/register', { signup_token, ...details });
 export const signOut = () => haApi('auth/logout');
 
-/** Uploads a photo or PDF (max 8 MB) and returns its address. */
-export async function uploadFile(file: Blob): Promise<string> {
-  if (file.size > 8 * 1024 * 1024) throw new Error('The file is larger than 8 MB.');
+/** Phone photos are often larger than the server takes. Text stays readable at 2200 pixels. */
+async function smaller(file: Blob): Promise<Blob> {
+  if (!file.type.startsWith('image/') || file.size < 2 * 1024 * 1024) return file;
+  try {
+    const img = await createImageBitmap(file), scale = Math.min(1, 2200 / Math.max(img.width, img.height)), canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    const pen = canvas.getContext('2d')!;
+    pen.fillStyle = '#fff';
+    pen.fillRect(0, 0, canvas.width, canvas.height);
+    pen.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return (await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.88))) ?? file;
+  } catch { return file; }
+}
+
+/** Uploads a photo (JPG, PNG or WEBP, up to 5 MB) and returns its address. */
+export async function uploadFile(original: Blob): Promise<string> {
+  const file = await smaller(original);
+  if (file.size > 5 * 1024 * 1024) throw new Error('The file is larger than 5 MB.');
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const r = new FileReader();
     r.onload = () => resolve(String(r.result));

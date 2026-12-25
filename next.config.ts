@@ -5,6 +5,13 @@ const API = (process.env.HEALTH_API_URL || "http://127.0.0.1:3000").replace(/\/+
 
 const nextConfig: NextConfig = {
     env: { NEXT_PUBLIC_HA_APP: "laboratory" },
+    async redirects() {
+        return [
+            { source: "/login", destination: "/", permanent: false }, { source: "/requests", destination: "/requests/all", permanent: false },
+            { source: "/agents/payouts/request", destination: "/agents/payouts/history", permanent: false }, { source: "/doctors/payouts/:page", destination: "/doctors", permanent: false },
+            { source: "/view/:id", destination: "/", permanent: false },
+        ];
+    },
     async rewrites() {
         return [{ source: "/api/v1/:path*", destination: `${API}/api/v1/:path*` }];
     },

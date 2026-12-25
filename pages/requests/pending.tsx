@@ -1,22 +1,8 @@
 import type { ReactElement } from 'react';
 import type { NextPageWithLayout } from '@/pages/_app';
-import Head from 'next/head';
 import LabLayout from '@/components/lab/LabLayout';
-import PendingSampleList from '@/components/lab/PendingSampleList';
+import WorkList from '@/components/lab/WorkList';
 
-const PendingRequests: NextPageWithLayout = () => {
-    return (
-        <>
-            <Head>
-                <title>Pending Samples | Lab Portal</title>
-            </Head>
-            <PendingSampleList />
-        </>
-    );
-};
-
-PendingRequests.getLayout = function getLayout(page: ReactElement) {
-    return <LabLayout fullWidth={true}>{page}</LabLayout>;
-};
-
-export default PendingRequests;
+const Page: NextPageWithLayout = () => <WorkList stage="pending_sample" />;
+Page.getLayout = (page: ReactElement) => <LabLayout>{page}</LabLayout>;
+export default Page;

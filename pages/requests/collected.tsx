@@ -1,22 +1,8 @@
 import type { ReactElement } from 'react';
 import type { NextPageWithLayout } from '@/pages/_app';
-import Head from 'next/head';
 import LabLayout from '@/components/lab/LabLayout';
-import CollectedSampleList from '@/components/lab/CollectedSampleList';
+import WorkList from '@/components/lab/WorkList';
 
-const CollectedRequests: NextPageWithLayout = () => {
-    return (
-        <>
-            <Head>
-                <title>Samples Collected | Lab Portal</title>
-            </Head>
-            <CollectedSampleList />
-        </>
-    );
-};
-
-CollectedRequests.getLayout = function getLayout(page: ReactElement) {
-    return <LabLayout fullWidth={true}>{page}</LabLayout>;
-};
-
-export default CollectedRequests;
+const Page: NextPageWithLayout = () => <WorkList stage="sample_collected" />;
+Page.getLayout = (page: ReactElement) => <LabLayout>{page}</LabLayout>;
+export default Page;

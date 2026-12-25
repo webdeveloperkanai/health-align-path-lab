@@ -1,55 +1,40 @@
-import { useState, useEffect } from 'react';
-import Head from 'next/head';
-import { useRouter } from 'next/router';
-import { motion } from 'framer-motion';
-import { History, ArrowLeft, Download, Filter } from 'lucide-react';
-import { apiService } from '@/lib/ApiService';
-import { toast } from 'react-toastify';
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import type { NextPageWithLayout } from '@/pages/_app';
 import LabLayout from '@/components/lab/LabLayout';
+import { Btn, DataTable, FormModal, PageHead, rupees, useRows } from '@/components/kit';
+import { add, at, change, list, money, when, type Row } from '@/lib/lab';
 
-const AgentPayoutHistory: NextPageWithLayout = () => {
-    const router = useRouter();
-    const [loading, setLoading] = useState(false);
+const Payouts: NextPageWithLayout = () => {
+    const agents = useRows(() => list('lab_agents', 'ORDER BY name'));
+    const paid = useRows(() => list('lab_transactions', "type = 'payout' ORDER BY id DESC"));
+    const [pay, setPay] = useState<Row | null>(null);
+    const nameOf = (r: Row) => agents.rows?.find((a) => String(a.id) === String(r.agent_id))?.name ?? 'Removed agent';
 
+    const save = async (v: Row) => {
+        const agent = (await list('lab_agents', `id = ${Number(pay!.id)}`))[0], amount = money(v.amount), owed = money(agent?.wallet_balance);
+        if (!(amount > 0)) throw new Error('Enter the amount you paid.');
+        if (amount > owed) throw new Error(`You owe ${agent.name} ${rupees(owed)}. Enter that or less.`);
+        await change('lab_agents', agent.id, { wallet_balance: money(owed - amount) });
+        try { await add('lab_transactions', { agent_id: agent.id, total_amount: amount, net_amount: -amount, payment_mode: v.payment_mode, type: 'payout', status: 'completed', created_at: new Date().toISOString() }); }
+        catch (e) { await change('lab_agents', agent.id, { wallet_balance: owed }); throw e; }
+        await Promise.all([agents.reload(), paid.reload()]);
+    };
     return (
         <>
-            <Head>
-                <title>Agent Payout History | Health Align</title>
-            </Head>
-
-            <div className="space-y-8">
-                <div className="flex items-center justify-between pb-6 border-b border-gray-100 dark:border-gray-800">
-                    <div>
-                        <button
-                            onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors mb-2 text-sm font-bold"
-                        >
-                            <ArrowLeft className="w-4 h-4" />
-                            Back
-                        </button>
-                        <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Agent Payout <span className="text-orange-500">History</span></h1>
-                        <p className="text-gray-500 font-medium">View all processed agent commissions</p>
-                    </div>
-                </div>
-
-                <div className="bg-white dark:bg-gray-900 rounded-[2.5rem] p-10 border border-gray-100 dark:border-gray-800 shadow-xl shadow-gray-100/50 dark:shadow-none">
-                    <div className="max-w-md mx-auto text-center space-y-6">
-                        <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-[2rem] flex items-center justify-center mx-auto">
-                            <History className="w-10 h-10 text-blue-500" />
-                        </div>
-                        <h2 className="text-2xl font-black">No Records Found</h2>
-                        <p className="text-gray-500 font-medium italic">There are no payout records available in the history yet.</p>
-                    </div>
-                </div>
-            </div>
+            <PageHead title="Agent payouts" about="Pay your agent first, then record it here so the amount you owe goes down." />
+            <h2 className="mb-3 font-semibold">Amounts you owe</h2>
+            <DataTable name="agent-balances" rows={agents.rows && agents.rows.filter((a) => Number(a.wallet_balance) > 0)} error={agents.error} onRetry={agents.reload} empty={{ title: 'You owe nothing to agents', body: 'Commission is added when a request is made with an agent who is paid later.' }}
+                columns={[{ key: 'name', label: 'Agent', render: (r) => <span className="font-semibold">{r.name}</span> }, { key: 'phone', label: 'Mobile number' }, { key: 'wallet_balance', label: 'You owe', right: true, value: (r) => Number(r.wallet_balance), render: (r) => rupees(r.wallet_balance) }]}
+                actions={(r) => <Btn onClick={() => setPay(r)}>Record payment</Btn>} />
+            <h2 className="mb-3 mt-8 font-semibold">Payments made</h2>
+            <DataTable name="agent-payouts" rows={paid.rows} error={paid.error} onRetry={paid.reload} empty={{ title: 'No payments recorded yet' }}
+                columns={[{ key: 'created_at', label: 'Date', value: (r) => at(r).toISOString(), render: (r) => when(at(r)) }, { key: 'agent', label: 'Agent', value: nameOf }, { key: 'payment_mode', label: 'Paid by' }, { key: 'total_amount', label: 'Amount', right: true, value: (r) => Number(r.total_amount), render: (r) => rupees(r.total_amount) }]} />
+            {pay && <FormModal title={`Payment to ${pay.name}`} save="Record payment" onSave={save} onClose={() => setPay(null)} fields={[
+                { name: 'amount', label: 'Amount paid (₹)', type: 'number', min: '1', step: '0.01', required: true, value: money(pay.wallet_balance) },
+                { name: 'payment_mode', label: 'Paid by', type: 'select', options: ['Cash', 'UPI', 'Bank transfer'], required: true },
+            ]} />}
         </>
     );
 };
-
-AgentPayoutHistory.getLayout = function getLayout(page: ReactElement) {
-    return <LabLayout fullWidth={true}>{page}</LabLayout>;
-};
-
-export default AgentPayoutHistory;
+Payouts.getLayout = (page: ReactElement) => <LabLayout>{page}</LabLayout>;
+export default Payouts;

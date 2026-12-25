@@ -68,7 +68,7 @@ export default function Layout({
         <link rel="canonical" href="https://healthalign.in" />
       </Head>
 
-      <div className="min-h-screen bg-white dark:bg-gray-950 transition-colors duration-300">
+      <div className="min-h-screen bg-white transition-colors duration-300">
         <Navbar />
         <main>{children}</main>
         <Footer />
