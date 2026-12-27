@@ -26,8 +26,6 @@ export default function Layout({
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
-        <link rel="icon" href="/favicon.png" type="image/png" />
-        <link rel="shortcut icon" href="/favicon.png" type="image/png" />
 
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -46,7 +44,6 @@ export default function Layout({
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content="https://healthalign.in/logo.png" />
 
-        <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#00afaf" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -57,10 +54,6 @@ export default function Layout({
         <meta name="msapplication-tap-highlight" content="no" />
         <meta name="format-detection" content="telephone=no" />
 
-        <link rel="apple-touch-icon" href="/icons/icon-192x192.svg" />
-        <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.svg" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192x192.svg" />
-        <link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-192x192.svg" />
 
         <meta name="keywords" content="healthcare, doctors, hospitals, pharmacy, labs, medicine delivery, telemedicine, health records, appointments, India, West Bengal, Raiganj" />
         <meta name="author" content="Health Align" />

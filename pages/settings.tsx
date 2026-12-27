@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import type { NextPageWithLayout } from '@/pages/_app';
 import LabLayout from '@/components/lab/LabLayout';
 import Report, { COLOURS, colourKey } from '@/components/Report';
+import VoicePanel from '@/components/VoicePanel';
 import { Btn, Field, Notice, PageHead, Panel, useRows } from '@/components/kit';
 import { change, isOn, labId, myLab, type Bill, type Row } from '@/lib/lab';
 
@@ -12,7 +13,7 @@ const RESULT = { tests: { a: [{ name: 'Haemoglobin', result: '11.2', unit: 'g/dL
 const Settings: NextPageWithLayout = () => {
     const { rows, error, reload } = useRows(async () => [await myLab()]);
     if (error) return <Notice error title={error} action={<Btn kind="plain" onClick={reload}>Try again</Btn>} />;
-    return rows ? <Form lab={rows[0]} /> : <Notice title="Loading…" />;
+    return rows ? <><Form lab={rows[0]} /><VoicePanel className="mt-5" /></> : <Notice title="Loading…" />;
 };
 
 function Form({ lab }: { lab: Row }) {

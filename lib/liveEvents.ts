@@ -9,9 +9,9 @@ import { useEffect, useRef } from 'react';
  * sitting (with `watch`), admin.
  */
 type Listener = { kinds: string[]; run: () => void; watch: string; hidden: boolean; missed: boolean };
-const APP = process.env.NEXT_PUBLIC_HA_APP || 'website', SILENT_MS = 50_000;
+const APP = process.env.NEXT_PUBLIC_HA_APP || 'website', SILENT_MS = 50_000, STEADY_MS = 60_000;
 const listeners = new Set<Listener>();
-let source: EventSource | null = null, address = '', lost = false, tries = 0, soon: ReturnType<typeof setTimeout> | undefined, again: ReturnType<typeof setTimeout> | undefined, silence: ReturnType<typeof setTimeout> | undefined, heard = 0;
+let source: EventSource | null = null, address = '', lost = false, tries = 0, soon: ReturnType<typeof setTimeout> | undefined, again: ReturnType<typeof setTimeout> | undefined, silence: ReturnType<typeof setTimeout> | undefined, steady: ReturnType<typeof setTimeout> | undefined, heard = 0;
 
 function tell(kinds: string[] | null): void {
   for (const l of [...listeners]) {
@@ -20,11 +20,11 @@ function tell(kinds: string[] | null): void {
     if (document.hidden && !l.hidden) l.missed = true; else l.run();
   }
 }
-function close(): void { source?.close(); source = null; address = ''; clearTimeout(silence); clearTimeout(again); }
+function close(): void { source?.close(); source = null; address = ''; clearTimeout(silence); clearTimeout(again); clearTimeout(steady); }
 /** The connection is gone or silent. Tries again, each time a little later, and not everybody at the same moment. */
 function retry(): void {
   source?.close(); source = null; lost = true;
-  clearTimeout(silence); clearTimeout(again);
+  clearTimeout(silence); clearTimeout(again); clearTimeout(steady);
   again = setTimeout(open, Math.min(60_000, 2000 * 2 ** tries++) * (0.5 + Math.random()));
 }
 function alive(): void { heard = Date.now(); clearTimeout(silence); silence = setTimeout(retry, SILENT_MS); }
@@ -40,7 +40,9 @@ function open(): void {
   next.addEventListener('hello', (e) => {
     old?.close();
     if (next !== source) return next.close();
-    alive(); tries = 0;
+    alive();
+    // Only a connection that lasts counts as good. One that breaks again and again is tried less and less often.
+    clearTimeout(steady); steady = setTimeout(() => { tries = 0; }, STEADY_MS);
     if (lost) { lost = false; tell(null); }
     // A visitor who is not signed in gets no news except about what the page watches.
     if (!JSON.parse((e as MessageEvent).data).signed && !watch.length) close();

@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /requests/
+Disallow: /reports/
+Disallow: /patients
+
+Sitemap: https://lab.healthalign.in/sitemap.xml

@@ -71,7 +71,7 @@ export default function LabLayout({ children, fullWidth = false }: { children: R
                 accountLinks={[{ label: 'Laboratory settings', href: '/settings' }]}
                 wide={fullWidth}
                 linkOf={(type) => (/prescription|lab|request/i.test(type) ? '/requests/prescriptions' : undefined)}
-                onSignOut={() => { localStorage.removeItem('lab_user'); signOut().finally(() => { window.location.href = '/'; }); }}
+                onSignOut={() => { localStorage.removeItem('lab_user'); signOut().finally(() => { window.location.href = '/login'; }); }}
             >
                 {children}
             </PortalShell>

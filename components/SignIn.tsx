@@ -55,8 +55,8 @@ export default function SignIn({ portal, module, heading, steps, signUp, signUpT
     };
 
     const go = (s: typeof step) => { setError(''); setStep(s); };
-    const title = { phone: 'Sign in', code: 'Enter the code', details: signUpTitle, password: 'Sign in' }[step];
-    const about = { phone: 'New here? Use the same form. We create your account after the phone is verified.', code: `We sent a 6-digit code to +91 ${phone}.`, details: 'Your phone is verified. This is asked only once.', password: 'Use the password you set in Settings.' }[step];
+    const title = { phone: 'Let’s start', code: 'Enter the code', details: signUpTitle, password: 'Use your password' }[step];
+    const about = { phone: 'Enter your mobile number. It is the same for a new account and for one you already have.', code: `We sent a 6-digit code to +91 ${phone}.`, details: 'Your phone is verified. This is asked only once.', password: 'Use the password you set in Settings.' }[step];
 
     return (
         <div className="grid min-h-screen bg-white font-sans text-ink lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
@@ -106,7 +106,7 @@ export default function SignIn({ portal, module, heading, steps, signUp, signUpT
                         )}
                     </div>
                     {error && <p role="alert" className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p>}
-                    <button type="submit" disabled={busy} className="ha-btn ha-btn-primary mt-6 w-full !min-h-12 !text-base">{busy ? 'Please wait…' : { phone: 'Send code', code: 'Sign in', details: 'Create account', password: 'Sign in' }[step]}</button>
+                    <button type="submit" disabled={busy} className="ha-btn ha-btn-primary mt-6 w-full !min-h-12 !text-base">{busy ? 'Please wait…' : { phone: 'Send code', code: 'Continue', details: 'Open my account', password: 'Continue' }[step]}</button>
                     <div className="mt-4 flex justify-between text-sm font-semibold text-brand-700">
                         {step === 'phone' && password && <button type="button" onClick={() => go('password')} className="hover:underline">Use a password instead</button>}
                         {step === 'password' && <button type="button" onClick={() => go('phone')} className="hover:underline">Use a phone code instead</button>}

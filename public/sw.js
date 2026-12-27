@@ -1,5 +1,5 @@
 // Pages always come from the network, so a new release is seen at once. Patient data is never stored.
-const CACHE = 'ha-laboratory-v2';
+const CACHE = 'ha-laboratory-v3';
 const FILES = ['/manifest.json'];
 
 self.addEventListener('install', (event) => {
