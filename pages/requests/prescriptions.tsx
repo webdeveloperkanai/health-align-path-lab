@@ -1,3 +1,4 @@
+import { useLiveEvents } from '@/lib/liveEvents';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
 import { Phone, Plus, X } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -28,9 +29,8 @@ const Prescriptions: NextPageWithLayout = () => {
     useEffect(() => {
         void load();
         void apiService.read<Row>('lab_tests', 'ORDER BY name').then((r) => setTests(r.data ?? []));
-        const t = setInterval(load, 20_000);
-        return () => clearInterval(t);
     }, [load]);
+    useLiveEvents('lab_requests', load);
 
     return (
         <>

@@ -1,5 +1,6 @@
 'use client';
 // Shared by the doctor, laboratory and pharmacy portals. Edit it in portal_ui/ and run portal_ui/sync.sh.
+import { useLiveEvents } from '@/lib/liveEvents';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Bell, LogOut, Menu, PanelLeft, X, type LucideIcon } from 'lucide-react';
@@ -153,9 +154,8 @@ function Notifications({ linkOf }: { linkOf?: (type: string) => string | undefin
     }, []);
     useEffect(() => {
         void load();
-        const t = setInterval(() => { if (!document.hidden) void load(); }, 60_000);
-        return () => clearInterval(t);
     }, [load]);
+    useLiveEvents('notifications', load);
     const fresh = (notes ?? []).filter(unread);
     const readAll = async () => {
         const r = await dataApi.update('notifications', `id IN (${fresh.map((n) => n.id).join(',')})`, { is_read: 1 });

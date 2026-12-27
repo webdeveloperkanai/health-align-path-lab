@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useLiveEvents } from '@/lib/liveEvents';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { Activity, Banknote, CheckCircle, ClipboardList, Clock, FileText, FlaskConical, HandCoins, LayoutDashboard, Package, Settings, Stethoscope, UserCog, Users, UsersRound, Wallet } from 'lucide-react';
@@ -23,12 +24,9 @@ export default function LabLayout({ children, fullWidth = false }: { children: R
     }, []);
 
     // New prescriptions waiting for a call, shown beside the menu entry.
-    useEffect(() => {
-        const count = () => apiService.read('lab_requests', "status = 'awaiting_call'").then((r) => { if (!r.err) setWaiting(r.data?.length ?? 0); });
-        void count();
-        const t = setInterval(count, 30_000);
-        return () => clearInterval(t);
-    }, [router.pathname]);
+    const count = useCallback(() => { void apiService.read('lab_requests', "status = 'awaiting_call'").then((r) => { if (!r.err) setWaiting(r.data?.length ?? 0); }); }, []);
+    useEffect(() => { count(); }, [count]);
+    useLiveEvents('lab_requests', count);
 
     const nav: NavGroup[] = [
         { items: [
