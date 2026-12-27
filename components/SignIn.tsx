@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { Mark } from '@/components/PortalShell';
+import { SupportMail, SupportPhone } from '@/components/Support';
 import { haApi, registerAccount, sendOtp, verifyOtp, type ApiResult, type Module } from '@/lib/haClient';
 
 interface Props {
@@ -72,7 +73,7 @@ export default function SignIn({ portal, module, heading, steps, signUp, signUpT
                         ))}
                     </ol>
                 </div>
-                <p className="text-sm text-brand-100">Help: <a className="underline underline-offset-2" href="tel:+918101979855">+91 81019 79855</a> or <a className="underline underline-offset-2" href="mailto:support@healthalign.in">support@healthalign.in</a></p>
+                <p className="text-sm text-brand-100">Help: <SupportPhone className="underline underline-offset-2" /> or <SupportMail className="underline underline-offset-2" /></p>
             </aside>
             <main className="flex flex-col px-6 py-8 sm:px-12">
                 <Link href="/" className="flex items-center gap-3 lg:invisible"><Mark /><span className="font-semibold">Health Align {portal}</span></Link>

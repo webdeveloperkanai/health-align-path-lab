@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { SupportMail, SupportPhone, SupportText } from '@/components/Support';
 import {
   Heart, Mail, Phone, MapPin,
   Facebook, Twitter, Instagram, Linkedin, Youtube,
@@ -80,15 +81,15 @@ export default function Footer() {
             <div className="space-y-3 mb-6">
               <div className="flex items-center space-x-3 text-gray-600">
                 <Mail className="w-5 h-5 text-primary-500" />
-                <span>support@healthalign.in</span>
+                <SupportMail />
               </div>
               <div className="flex items-center space-x-3 text-gray-600">
                 <Phone className="w-5 h-5 text-primary-500" />
-                <span>+91 7098656818, +91 8101 979855</span>
+                <SupportPhone />
               </div>
               <div className="flex items-center space-x-3 text-gray-600">
                 <MapPin className="w-5 h-5 text-primary-500" />
-                <span>N.S. Colony, Raiganj, Uttar Dinajpur, West Bengal, India - 733134</span>
+                <span><SupportText show="address" /></span>
               </div>
             </div>
 
