@@ -22,6 +22,8 @@ interface Props {
     banner?: ReactNode;
     /** Starts with the menu closed, for pages that need the width. */
     focus?: boolean;
+    /** The admin panel has no notifications of its own. */
+    bell?: boolean;
     wide?: boolean;
     /** Where a notification of this type leads. */
     linkOf?: (type: string) => string | undefined;
@@ -30,7 +32,7 @@ interface Props {
 
 const matches = (item: NavLink, path: string) => [item.href, ...(item.also ?? [])].some((h) => path === h || path.startsWith(`${h}/`));
 
-export default function PortalShell({ portal, nav, path, title, user, accountLinks = [], onSignOut, workplace, actions, banner, focus = false, wide = false, linkOf, children }: Props) {
+export default function PortalShell({ portal, nav, path, title, user, accountLinks = [], onSignOut, workplace, actions, banner, focus = false, wide = false, bell = true, linkOf, children }: Props) {
     const [drawer, setDrawer] = useState(false);
     const [closed, setClosed] = useState(focus);
     const links = nav.flatMap((g) => g.items);
@@ -99,7 +101,7 @@ export default function PortalShell({ portal, nav, path, title, user, accountLin
                     <button onClick={toggle} aria-label={closed ? 'Show menu' : 'Hide menu'} aria-expanded={!closed} className="hidden rounded-lg p-2.5 text-gray-600 hover:bg-gray-100 lg:block"><PanelLeft className="h-5 w-5" /></button>
                     <p className="min-w-0 flex-1 truncate px-1 font-semibold">{current?.label ?? title ?? portal}</p>
                     {actions}
-                    <Notifications linkOf={linkOf} />
+                    {bell && <Notifications linkOf={linkOf} />}
                     <Account user={user} links={accountLinks} onSignOut={onSignOut} />
                 </header>
                 {banner}
@@ -111,14 +113,10 @@ export default function PortalShell({ portal, nav, path, title, user, accountLin
     );
 }
 
-/** The cross of the app's appointment slip. */
+/** The Health Align logo without its name. */
 export function Mark({ className = 'h-9 w-9' }: { className?: string }) {
-    return (
-        <svg viewBox="0 0 36 36" className={`shrink-0 ${className}`} aria-hidden>
-            <path d="M8 0h20a8 8 0 0 1 8 8v6.500a3.500 3.500 0 0 0 0 7V28a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8v-6.500a3.500 3.500 0 0 0 0-7V8a8 8 0 0 1 8-8Z" fill="#0B6655" />
-            <path d="M18 10v16M10 18h16" stroke="#fff" strokeWidth="3.500" strokeLinecap="round" />
-        </svg>
-    );
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src="/logo-mark.png" alt="" className={`shrink-0 rounded-lg bg-white object-contain ${className}`} />;
 }
 
 /** Closes a popup on an outside click or Escape. */

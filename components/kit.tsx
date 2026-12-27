@@ -1,10 +1,10 @@
 'use client';
 // Page parts shared by the portals. Edit it in portal_ui/ and run portal_ui/sync.sh.
 import { useEffect, useId, useMemo, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { ChevronDown, ChevronUp, Download, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, ChevronsUpDown, Download, Search, X } from 'lucide-react';
 
 export type Row = Record<string, any>;
-export const rupees = (v: unknown) => { const n = Number(v) || 0; return `₹${n.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`; };
+export const rupees = (v: unknown) => { const n = Number(v) || 0; return `${n < 0 ? '−' : ''}₹${Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`; };
 /** "28 Feb 2027" from yyyy-mm-dd or a time stamp; other text is kept as it is. */
 export const dateText = (v: unknown) => { const t = String(v ?? '').trim().replace(/^(\d\d)-(\d\d)-(\d{4})$/, '$3-$2-$1'); if (!/^\d{4}-\d\d-\d\d/.test(t)) return t; const d = new Date(`${t.slice(0, 10)}T12:00:00`); return Number.isNaN(d.getTime()) ? t : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
 
@@ -140,7 +140,7 @@ const cell = (c: Column, r: Row) => (c.value ? c.value(r) : r[c.key]) ?? '';
 export function saveCsv(name: string, columns: Column[], rows: Row[]) {
     // A leading = + - @ would run as a formula in a spreadsheet.
     const q = (v: unknown) => { const t = String(v ?? ''); return `"${(/^[=+\-@]/.test(t) && Number.isNaN(Number(t)) ? `'${t}` : t).replace(/"/g, '""')}"`; };
-    const text = [columns.map((c) => q(c.label)), ...rows.map((r) => columns.map((c) => q(cell(c, r))))].map((l) => l.join(',')).join('\r\n');
+    const text = [['SL no', ...columns.map((c) => c.label)].map(q), ...rows.map((r, i) => [q(i + 1), ...columns.map((c) => q(cell(c, r)))])].map((l) => l.join(',')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/csv' }));
     a.download = `${name}-${new Date().toLocaleDateString('en-CA')}.csv`;
@@ -148,12 +148,13 @@ export function saveCsv(name: string, columns: Column[], rows: Row[]) {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-/** Search, filters, sorting, pages and CSV for a list. `rows` is null while loading. */
-export function DataTable({ name, columns, rows, error, onRetry, empty, actions, filters = [], pageSize = 25, onRow }: {
+const SIZES = [10, 25, 50, 100];
+/** The one table for every list of records: serial number, live search, filters, sorting, rows per page, pages and CSV. `rows` is null while loading. */
+export function DataTable({ name, columns, rows, error, onRetry, empty, actions, filters = [], pageSize: startSize = 10, onRow }: {
     name: string; columns: Column[]; rows: Row[] | null; error?: string; onRetry?: () => void; empty: { title: string; body?: string; action?: ReactNode };
     actions?: (row: Row) => ReactNode; filters?: { label: string; test: (row: Row) => boolean }[]; pageSize?: number; onRow?: (row: Row) => void;
 }) {
-    const [q, setQ] = useState(''), [filter, setFilter] = useState(-1), [page, setPage] = useState(0);
+    const [q, setQ] = useState(''), [filter, setFilter] = useState(-1), [page, setPage] = useState(0), [pageSize, setPageSize] = useState(startSize);
     const [sort, setSort] = useState<{ key: string; up: boolean } | null>(null);
     const shown = useMemo(() => {
         const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -162,8 +163,10 @@ export function DataTable({ name, columns, rows, error, onRetry, empty, actions,
         if (by) out = [...out].sort((a, b) => { const x = cell(by, a), y = cell(by, b); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'en', { numeric: true })) * (sort!.up ? 1 : -1); });
         return out;
     }, [rows, q, filter, sort, columns, filters]);
-    useEffect(() => setPage(0), [q, filter]);
+    useEffect(() => setPage(0), [q, filter, sort, pageSize]);
     const pages = Math.max(1, Math.ceil(shown.length / pageSize)), at = Math.min(page, pages - 1);
+    // The first and last page and those around the current one; 0 stands for a gap.
+    const near = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - 1 - at) <= 1), steps = near.flatMap((n, i) => (i && n - near[i - 1] > 1 ? [0, n] : [n]));
 
     return (
         <section className="ha-panel overflow-hidden">
@@ -191,10 +194,11 @@ export function DataTable({ name, columns, rows, error, onRetry, empty, actions,
                                     <table className="block w-full text-left text-sm sm:table">
                                         <thead className="hidden bg-gray-50 text-muted sm:table-header-group">
                                             <tr>
+                                                <th className="w-px whitespace-nowrap px-4 py-2.5 font-semibold">SL no</th>
                                                 {columns.map((c) => (
                                                     <th key={c.key} aria-sort={sort?.key === c.key ? (sort.up ? 'ascending' : 'descending') : undefined} className={`whitespace-nowrap px-4 py-2.5 font-semibold ${c.right ? 'text-right' : ''}`}>
                                                         <button type="button" onClick={() => setSort({ key: c.key, up: sort?.key === c.key ? !sort.up : true })} className="inline-flex items-center gap-1 hover:text-ink">
-                                                            {c.label}{sort?.key === c.key && (sort.up ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />)}
+                                                            {c.label}{sort?.key !== c.key ? <ChevronsUpDown aria-hidden className="h-3.5 w-3.5 text-gray-400" /> : sort.up ? <ChevronUp aria-hidden className="h-3.5 w-3.5" /> : <ChevronDown aria-hidden className="h-3.5 w-3.5" />}
                                                         </button>
                                                     </th>
                                                 ))}
@@ -204,7 +208,8 @@ export function DataTable({ name, columns, rows, error, onRetry, empty, actions,
                                         <tbody className="block divide-y divide-line sm:table-row-group">
                                             {shown.slice(at * pageSize, (at + 1) * pageSize).map((r, i) => (
                                                 <tr key={r.id ?? i} onClick={onRow && (() => onRow(r))} className={`block py-3 sm:table-row sm:py-0 ${onRow ? 'cursor-pointer hover:bg-gray-50' : ''}`}>
-                                                    {columns.map((c, n) => <td key={c.key} className={`flex items-start gap-3 px-4 py-1 sm:table-cell sm:py-3 ${c.right ? 'tabular-nums sm:text-right' : ''}`}>{n > 0 && <span className="w-28 shrink-0 text-muted sm:hidden">{c.label}</span>}<div className="min-w-0">{c.render ? c.render(r) : cell(c, r) === '' ? <span className="text-gray-400">Not set</span> : String(cell(c, r))}</div></td>)}
+                                                    <td className="flex gap-3 px-4 py-1 tabular-nums text-muted sm:table-cell sm:py-3"><span className="w-28 shrink-0 sm:hidden">SL no</span>{at * pageSize + i + 1}</td>
+                                                    {columns.map((c) => <td key={c.key} className={`flex items-start gap-3 px-4 py-1 sm:table-cell sm:py-3 ${c.right ? 'tabular-nums sm:text-right' : ''}`}><span className="w-28 shrink-0 text-muted sm:hidden">{c.label}</span><div className="min-w-0">{c.render ? c.render(r) : cell(c, r) === '' ? <span className="text-gray-400">Not set</span> : String(cell(c, r))}</div></td>)}
                                                     {actions && <td className="block bg-white px-4 py-2 sm:sticky sm:right-0 sm:table-cell sm:border-l sm:border-line sm:text-right" onClick={(e) => e.stopPropagation()}><div className="flex flex-wrap gap-1 sm:flex-nowrap sm:justify-end">{actions(r)}</div></td>}
                                                 </tr>
                                             ))}
@@ -213,9 +218,16 @@ export function DataTable({ name, columns, rows, error, onRetry, empty, actions,
                                 </div>
                             )}
             {shown.length > 0 && (
-                <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-2.5 text-sm text-muted">
-                    <span>{at * pageSize + 1} to {Math.min(shown.length, (at + 1) * pageSize)} of {shown.length}</span>
-                    {pages > 1 && <span className="flex gap-1"><Btn kind="plain" disabled={at === 0} onClick={() => setPage(at - 1)}>Previous</Btn><Btn kind="plain" disabled={at >= pages - 1} onClick={() => setPage(at + 1)}>Next</Btn></span>}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-2.5 text-sm text-muted print:hidden">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <label className="flex items-center gap-2">Rows per page<select value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))} className="ha-input !w-auto">{[...new Set([...SIZES, startSize])].sort((a, b) => a - b).map((n) => <option key={n}>{n}</option>)}</select></label>
+                        <span role="status">Showing {at * pageSize + 1} to {Math.min(shown.length, (at + 1) * pageSize)} of {shown.length}{rows && shown.length < rows.length && `, found in ${rows.length}`}</span>
+                    </div>
+                    <nav aria-label="Pages" className="flex flex-wrap items-center gap-1">
+                        <Btn kind="plain" disabled={at === 0} onClick={() => setPage(at - 1)}>Previous</Btn>
+                        {steps.map((n, i) => (n ? <Btn key={n} kind={n - 1 === at ? 'primary' : 'plain'} aria-label={`Page ${n}`} aria-current={n - 1 === at ? 'page' : undefined} onClick={() => setPage(n - 1)}>{n}</Btn> : <span key={`gap${i}`} className="px-1">…</span>))}
+                        <Btn kind="plain" disabled={at >= pages - 1} onClick={() => setPage(at + 1)}>Next</Btn>
+                    </nav>
                 </div>
             )}
         </section>

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { Activity, Banknote, CheckCircle, ClipboardList, Clock, FileText, FlaskConical, HandCoins, LayoutDashboard, Package, Settings, Stethoscope, UserCog, Users, UsersRound } from 'lucide-react';
+import { Activity, Banknote, CheckCircle, ClipboardList, Clock, FileText, FlaskConical, HandCoins, LayoutDashboard, Package, Settings, Stethoscope, UserCog, Users, UsersRound, Wallet } from 'lucide-react';
 import PortalShell, { type NavGroup } from '@/components/PortalShell';
 import { signOut } from '@/lib/haClient';
 import { apiService } from '@/lib/ApiService';
@@ -45,6 +45,7 @@ export default function LabLayout({ children, fullWidth = false }: { children: R
         ] },
         { title: 'Money', items: [
             { label: 'Transactions', href: '/revenue', icon: Banknote },
+            { label: 'Wallet', href: '/wallet', icon: Wallet },
             { label: 'Agent payouts', href: '/agents/payouts/history', icon: HandCoins },
             { label: 'Referring doctors', href: '/doctors', icon: Stethoscope },
         ] },
