@@ -7,7 +7,7 @@ const HOME = 'https://lab.healthalign.in';
 const SITE = {
     portal: 'Laboratory', signIn: '/login',
     links: [{ href: '/features', label: 'What it does' }, { href: '/price', label: 'Price' }, { href: '/faq', label: 'Questions' }, { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }],
-    legal: [{ href: '/privacy-policy', label: 'Privacy policy' }, { href: '/terms-of-service', label: 'Terms of service' }, { href: '/data-safety', label: 'Data safety' }, { href: '/cookie-policy', label: 'Cookie policy' }],
+    legal: [{ href: '/privacy-policy', label: 'Privacy policy' }, { href: '/terms-of-service', label: 'Terms of service' }, { href: '/data-safety', label: 'Data safety' }, { href: '/cookie-policy', label: 'Cookie policy' }, { href: '/hipaa-compliance', label: 'HIPAA compliance' }, { href: '/dpdp', label: 'DPDP Act, 2023' }],
 };
 
 /** Header, footer and search-engine details of every public page. */
