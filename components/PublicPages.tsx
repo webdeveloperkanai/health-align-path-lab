@@ -8,7 +8,7 @@ import { SupportMail, SupportPhone, SupportText } from '@/components/Support';
 import { officeMap } from '@/lib/support';
 import { useSupport } from '@/lib/useSupport';
 
-const COMPANY = 'HealthAlign Platforms Private Limited';
+const COMPANY = 'Healthaligndia Private Limited';
 const PARTS: { key: PortalKey | ''; name: string; text: string; href: string }[] = [
     { key: '', name: 'Patients', text: 'Find a doctor by place and speciality, take a numbered time, and keep prescriptions, reports and orders in one account.', href: 'https://healthalign.in' },
     { key: 'doctor', name: 'Doctors', text: 'See the day in order, open earlier visits, write the prescription, and follow the fees.', href: 'https://doctor.healthalign.in' },

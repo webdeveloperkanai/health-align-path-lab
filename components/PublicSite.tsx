@@ -43,7 +43,7 @@ export function SiteFooter({ portal, links, legal }: Pick<Site, 'portal' | 'link
                 </div>
                 {list('This portal', links)}{list('Health Align', OTHERS.filter((o) => !o.label.startsWith(portal)))}{list('Rules', legal)}
             </div>
-            <p className="border-t border-line px-5 py-5 text-center text-xs text-muted">© {new Date().getFullYear()} HealthAlign Platforms Private Limited</p>
+            <p className="border-t border-line px-5 py-5 text-center text-xs text-muted">© {new Date().getFullYear()} Healthaligndia Private Limited</p>
         </footer>
     );
 }
