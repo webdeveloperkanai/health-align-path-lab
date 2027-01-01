@@ -2,9 +2,13 @@
 // Shared by the doctor, laboratory and pharmacy portals. Edit it in portal_ui/ and run portal_ui/sync.sh.
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { Globe, Phone } from 'lucide-react';
 import { Mark } from '@/components/PortalShell';
 import { SupportMail, SupportPhone } from '@/components/Support';
 import { haApi, registerAccount, sendOtp, verifyOtp, type ApiResult, type Module } from '@/lib/haClient';
+
+/** The website for patients. */
+const WEBSITE = process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://healthalign.in';
 
 interface Props {
     portal: string;
@@ -117,7 +121,9 @@ export default function SignIn({ portal, module, heading, steps, signUp, signUpT
                             </>
                         )}
                     </div>
+                    <p className="mt-6 border-t border-line pt-5 text-center"><a href={WEBSITE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline"><Globe aria-hidden className="h-4 w-4" />Visit website<span className="sr-only"> (opens in a new tab)</span></a></p>
                 </form>
+                <SupportPhone bare label="Call Health Align support" className="fixed bottom-6 right-6 z-30 flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-5 font-semibold text-white shadow-lg ring-2 ring-white hover:bg-brand-700"><Phone aria-hidden className="h-5 w-5" /><span>Help</span></SupportPhone>
             </main>
         </div>
     );
