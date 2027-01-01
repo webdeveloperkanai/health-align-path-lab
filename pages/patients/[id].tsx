@@ -5,13 +5,22 @@ import { Phone } from 'lucide-react';
 import { toast } from 'react-toastify';
 import type { NextPageWithLayout } from '@/pages/_app';
 import LabLayout from '@/components/lab/LabLayout';
-import { Btn, Figures, Notice, PageHead, Panel, Tag, rupees, useRows } from '@/components/kit';
+import { Btn, DataTable, Figures, Notice, PageHead, Tag, rupees, useRows, type Column } from '@/components/kit';
 import { STATUS, billMoney, bills, list, printBill, toPrint, when, type Bill, type Row } from '@/lib/lab';
 
 const Patient: NextPageWithLayout = () => {
     const router = useRouter();
     return router.isReady ? <Visits key={String(router.query.id)} phone={String(router.query.id)} /> : null;
 };
+
+const stateOf = (t: Row) => String(STATUS[t.status] ?? t.status);
+/** One line for each test. `visit` is the visit it belongs to, and the bill is for that whole visit. */
+const TESTS: Column[] = [
+    { key: 'at', label: 'Visit', value: (t) => t.visit.at.getTime() || 0, render: (t) => <span className="whitespace-nowrap">{when(t.visit.at)}</span> },
+    { key: 'test_name', label: 'Test', value: (t) => String(t.test_name || 'Prescription, tests not set yet'), render: (t) => <span className="font-semibold">{t.test_name || 'Prescription, tests not set yet'}</span> },
+    { key: 'total_amount', label: 'Amount', right: true, value: (t) => (t.total_amount ? Number(t.total_amount) : ''), render: (t) => (t.total_amount ? rupees(t.total_amount) : <span className="text-gray-400">Not set</span>) },
+    { key: 'status', label: 'Status', value: stateOf, render: (t) => <Tag>{stateOf(t)}</Tag> },
+];
 
 function Visits({ phone }: { phone: string }) {
     const router = useRouter();
@@ -32,24 +41,14 @@ function Visits({ phone }: { phone: string }) {
                 { label: 'Visits', value: visits.length }, { label: 'Tests', value: tests.length }, { label: 'Reports ready', value: tests.filter((t) => t.status === 'completed').length },
                 { label: 'Billed', value: rupees(visits.filter((v) => !['cancelled', 'awaiting_call'].includes(v.status)).reduce((n, v) => n + billMoney(v, entries).total, 0)) },
             ]} />
-            <div className="space-y-5">
-                {visits.map((v) => (
-                    <Panel key={v.id} title={when(v.at)} action={v.status !== 'awaiting_call' && <Btn kind="plain" onClick={() => printBill(toPrint(v, entries)).catch((e) => toast.error(e.message))}>Print bill</Btn>}>
-                        <ul className="divide-y divide-line">
-                            {v.items.map((t) => (
-                                <li key={t.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 text-sm">
-                                    <span className="min-w-44 flex-1 font-semibold">{t.test_name || 'Prescription, tests not set yet'}</span>
-                                    {t.total_amount && <span className="tabular-nums">{rupees(t.total_amount)}</span>}
-                                    <Tag>{STATUS[t.status] ?? t.status}</Tag>
-                                    {t.status === 'completed' && (!t.report_payload && /^https?:/.test(t.report_url ?? '') ? <a href={t.report_url} target="_blank" rel="noreferrer" className="ha-btn ha-btn-quiet">Open report</a> : <Link href={`/reports/${t.id}`} className="ha-btn ha-btn-quiet">Open report</Link>)}
-                                    {['sample_collected', 'processing', 'pending'].includes(t.status) && <Link href={`/requests/generate/${t.id}`} className="ha-btn ha-btn-quiet">Enter results</Link>}
-                                    {t.status === 'awaiting_call' && <Link href="/requests/prescriptions" className="ha-btn ha-btn-quiet">Open prescription</Link>}
-                                </li>
-                            ))}
-                        </ul>
-                    </Panel>
-                ))}
-            </div>
+            <h2 className="mb-3 font-semibold">Tests of all visits</h2>
+            <DataTable name="patient-tests" rows={visits.flatMap((v) => v.items.map((t) => ({ ...t, visit: v })))} columns={TESTS} empty={{ title: 'No tests yet' }}
+                actions={(t) => <>
+                    {t.status === 'completed' && (!t.report_payload && /^https?:/.test(t.report_url ?? '') ? <a href={t.report_url} target="_blank" rel="noreferrer" className="ha-btn ha-btn-quiet">Open report</a> : <Link href={`/reports/${t.id}`} className="ha-btn ha-btn-quiet">Open report</Link>)}
+                    {['sample_collected', 'processing', 'pending'].includes(t.status) && <Link href={`/requests/generate/${t.id}`} className="ha-btn ha-btn-quiet">Enter results</Link>}
+                    {t.status === 'awaiting_call' && <Link href="/requests/prescriptions" className="ha-btn ha-btn-quiet">Open prescription</Link>}
+                    {t.visit.status !== 'awaiting_call' && <Btn kind="plain" onClick={() => printBill(toPrint(t.visit, entries)).catch((e) => toast.error(e.message))}>Print bill</Btn>}
+                </>} />
         </>
     );
 }

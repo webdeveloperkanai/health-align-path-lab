@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import type { NextPageWithLayout } from '@/pages/_app';
 import LabLayout from '@/components/lab/LabLayout';
-import { Btn, Figures, Notice, PageHead, Panel, Tag, rupees, useRows } from '@/components/kit';
+import { Btn, DataTable, Figures, Notice, PageHead, Tag, rupees, useRows, type Column } from '@/components/kit';
 import { STATUS, billMoney, bills, dayKey, list, myLab, when, type Bill, type Row } from '@/lib/lab';
 
 const STAGES = [
@@ -11,6 +11,14 @@ const STAGES = [
     { label: 'Samples to collect', hint: 'Booked and waiting', href: '/requests/pending', status: ['pending_sample'] },
     { label: 'Samples collected', hint: 'Ready for the machine', href: '/requests/collected', status: ['sample_collected'] },
     { label: 'In processing', hint: 'Results to enter', href: '/requests/processing', status: ['processing', 'pending'] },
+];
+
+const testsOf = (b: Row) => String(b.tests || 'Prescription, tests not set yet'), stateOf = (b: Row) => String(STATUS[b.status] ?? b.status);
+const LATEST: Column[] = [
+    { key: 'patient_name', label: 'Patient', render: (b) => <Link href={b.status === 'awaiting_call' ? '/requests/prescriptions' : `/patients/${encodeURIComponent(b.patient_phone)}`} className="font-semibold hover:underline">{b.patient_name || 'Patient'}</Link> },
+    { key: 'tests', label: 'Tests', value: testsOf },
+    { key: 'at', label: 'Date', value: (b) => b.at.getTime() || 0, render: (b) => <span className="whitespace-nowrap">{when(b.at)}</span> },
+    { key: 'status', label: 'Status', value: stateOf, render: (b) => <Tag>{stateOf(b)}</Tag> },
 ];
 
 const Dashboard: NextPageWithLayout = () => {
@@ -47,20 +55,8 @@ const Dashboard: NextPageWithLayout = () => {
                 { label: 'Billed this month', value: sum(valid.filter((b) => dayKey(b.at).startsWith(month))) },
                 { label: 'Reports completed', value: all.filter((b) => b.status === 'completed').length, hint: 'All time' },
             ]} />
-            <Panel title="Latest requests" action={<Link href="/requests/all" className="text-sm font-semibold text-brand-700 hover:underline">All requests</Link>}>
-                {!all.length ? <Notice title={rows ? 'No requests yet' : 'Loading…'} action={rows && <Btn onClick={() => router.push('/requests/new')}>Add the first request</Btn>} /> : (
-                    <ul className="divide-y divide-line">
-                        {all.slice(0, 7).map((b) => (
-                            <li key={b.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 text-sm">
-                                <Link href={b.status === 'awaiting_call' ? '/requests/prescriptions' : `/patients/${encodeURIComponent(b.patient_phone)}`} className="w-44 font-semibold hover:underline">{b.patient_name}</Link>
-                                <span className="min-w-40 flex-1 truncate text-gray-600">{b.tests || 'Prescription, tests not set yet'}</span>
-                                <span className="text-muted">{when(b.at)}</span>
-                                <Tag>{STATUS[b.status] ?? b.status}</Tag>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </Panel>
+            <div className="mb-3 flex items-center justify-between gap-4"><h2 className="font-semibold">Latest requests</h2><Link href="/requests/all" className="text-sm font-semibold text-brand-700 hover:underline">All requests</Link></div>
+            <DataTable name="latest-requests" rows={rows && all} columns={LATEST} empty={{ title: 'No requests yet', action: <Btn onClick={() => router.push('/requests/new')}>Add the first request</Btn> }} />
         </>
     );
 };

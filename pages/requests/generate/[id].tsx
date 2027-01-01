@@ -71,12 +71,13 @@ function Editor({ bill, lab, known }: { bill: Bill; lab: Row; known: Row[] }) {
                     <Panel key={i.id} title={i.test_name} action={<Btn kind="plain" onClick={() => edit(i.id, (p) => [...p, { name: '', result: '', unit: '', range: '' }])}><Plus className="h-4 w-4" />Add line</Btn>}>
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[760px] text-left text-sm">
-                                <thead className="text-muted"><tr><th className="min-w-56 px-4 py-2 font-semibold">Measured</th><th className="w-36 px-2 font-semibold">Result</th><th className="w-20 px-2"><span className="sr-only">High or low</span></th><th className="w-32 px-2 font-semibold">Unit</th><th className="w-40 px-2 font-semibold">Normal range</th><th className="w-12"><span className="sr-only">Remove</span></th></tr></thead>
+                                <thead className="text-muted"><tr><th className="w-px whitespace-nowrap py-2 pl-4 font-semibold">SL no</th><th className="min-w-56 px-4 py-2 font-semibold">Measured</th><th className="w-36 px-2 font-semibold">Result</th><th className="w-20 px-2"><span className="sr-only">High or low</span></th><th className="w-32 px-2 font-semibold">Unit</th><th className="w-40 px-2 font-semibold">Normal range</th><th className="w-12"><span className="sr-only">Remove</span></th></tr></thead>
                                 <tbody>
                                     {(r.tests[i.id] ?? []).map((p, n) => {
                                         const f = flag(p.result, p.range);
                                         return (
                                             <tr key={n}>
+                                                <td className="pl-4 tabular-nums text-muted">{n + 1}</td>
                                                 <td className="px-4 py-1.5"><input aria-label="Measured" list="known-tests" value={p.name} onChange={(e) => set(i.id, n, { name: e.target.value })} className="ha-input" /></td>
                                                 <td className="px-2"><input aria-label={`Result of ${p.name || 'line'}`} value={p.result} onChange={(e) => set(i.id, n, { result: e.target.value })} className="ha-input font-semibold" /></td>
                                                 <td className="px-2">{f && <Tag tone="danger">{f}</Tag>}</td>
