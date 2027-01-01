@@ -3,7 +3,7 @@
 export interface Support { country: string; phone: string; tel: string; email: string; address: string; hours: string; /** The public emergency number of the country, or empty. */ emergency: string }
 export type SupportFields = Omit<Support, 'country' | 'tel'>;
 
-const HOME: SupportFields = { phone: '+91 81019 79855', email: 'support@healthalign.in', address: 'N.S. Colony, Raiganj, Uttar Dinajpur, West Bengal 733134', hours: '8 am to 8 pm, every day', emergency: '108' };
+const HOME: SupportFields = { phone: '+91 81019 79855', email: 'support@healthalign.in', address: 'N.S. Colony, Raiganj, Uttar Dinajpur, West Bengal 733134', hours: '6 am to 11 pm, every day', emergency: '108' };
 export const SUPPORT_START: Record<string, Partial<SupportFields>> = { IN: HOME, BD: { emergency: '999' }, NP: { emergency: '102' } };
 
 /** Our own entry on Google Maps ("Health Align", Raiganj). It belongs to the address above. */
